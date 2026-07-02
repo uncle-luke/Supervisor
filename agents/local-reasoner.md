@@ -1,7 +1,6 @@
 ---
 description: Local reasoning agent powered by Gemma 4 Abliterated via Ollama. Use for analysis, planning, and reasoning tasks that should stay on-device. 100% local, no data leaves your machine.
 mode: subagent
-hidden: true
 model: ollama/gemma3:12b
 steps: 14
 color: "#22D3EE"

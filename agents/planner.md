@@ -1,7 +1,6 @@
 ---
 description: Planner subagent for task breakdown, dependency mapping, sequencing, milestone planning, and risk assessment. Powered by Claude Sonnet 5.
 mode: subagent
-hidden: true
 model: anthropic/claude-sonnet-5
 variant: max
 steps: 25

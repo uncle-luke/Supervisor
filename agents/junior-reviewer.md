@@ -1,7 +1,6 @@
 ---
 description: Code reviewer subagent â€” bug detection, logic flaws, edge cases, code quality, severity-tiered findings. Powered by DeepSeek V4 Pro.
 mode: subagent
-hidden: true
 model: deepseek/deepseek-v4-pro
 variant: max
 steps: 30

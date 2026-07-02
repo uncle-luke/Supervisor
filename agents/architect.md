@@ -1,7 +1,6 @@
 ---
 description: Software architect for design decisions, refactoring plans, and system structure. Powered by Claude Sonnet 5.
 mode: subagent
-hidden: true
 model: anthropic/claude-sonnet-5
 variant: max
 steps: 25

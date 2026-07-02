@@ -1,7 +1,6 @@
 ---
 description: General-purpose worker subagent â€” handles any task that doesn't fit a specialized role. Full edit/bash/web capability. Powered by DeepSeek V4 Pro.
 mode: subagent
-hidden: true
 model: deepseek/deepseek-v4-pro
 variant: max
 steps: 40

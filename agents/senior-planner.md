@@ -1,7 +1,6 @@
 ---
 description: Planner subagent for task breakdown, dependency mapping, sequencing, milestone planning, and risk assessment. Powered by Claude Opus 4.8.
 mode: subagent
-hidden: true
 model: anthropic/claude-opus-4-8
 variant: max
 steps: 25

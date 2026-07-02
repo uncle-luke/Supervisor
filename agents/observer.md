@@ -1,7 +1,6 @@
 ---
 description: Multimodal visual analysis â€” read and analyze screenshots, design drafts, log images, UI states. Extract text, restore layouts, locate issues, compare screenshots, and extract error information. Returns structured analysis for the main agent.
 mode: subagent
-hidden: true
 model: anthropic/claude-sonnet-5
 temperature: 0.1
 tools:

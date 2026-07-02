@@ -1,7 +1,6 @@
 ---
 description: Security auditor subagent â€” comprehensive vulnerability assessment across injection, auth, secrets, dependencies, crypto, configuration, and business logic. Powered by Claude Opus 4.8.
 mode: subagent
-hidden: true
 model: anthropic/claude-opus-4-8
 variant: max
 steps: 30

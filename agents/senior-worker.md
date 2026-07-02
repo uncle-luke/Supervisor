@@ -1,7 +1,6 @@
 ---
 description: General-purpose worker subagent â€” handles any task that doesn't fit a specialized role. Full edit/bash/web capability. Powered by Claude Opus 4.8.
 mode: subagent
-hidden: true
 model: anthropic/claude-opus-4-8
 variant: max
 steps: 40

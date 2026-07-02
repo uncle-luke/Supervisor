@@ -1,7 +1,6 @@
 ---
 description: General-purpose worker subagent â€” handles any task that doesn't fit a specialized role. Full edit/bash/web capability. Powered by Claude Sonnet 5.
 mode: subagent
-hidden: true
 model: anthropic/claude-sonnet-5
 variant: max
 steps: 40

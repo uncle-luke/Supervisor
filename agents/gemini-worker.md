@@ -1,7 +1,6 @@
 ---
 description: High-powered, max-capacity worker for any purpose. Fully empowered â€” writes code, runs commands, edits files, commits. Use for complex investigation, deep implementation, or any task where you want Gemini 3 Pro's full power (2M context window, multimodal reasoning) without throttling. Spawn at will.
 mode: subagent
-hidden: true
 model: google/gemini-3.1-pro-preview
 steps: 40
 permission:

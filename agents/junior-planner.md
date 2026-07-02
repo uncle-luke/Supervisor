@@ -1,7 +1,6 @@
 ---
 description: Planner subagent for task breakdown, dependency mapping, sequencing, milestone planning, and risk assessment. Powered by DeepSeek V4 Pro.
 mode: subagent
-hidden: true
 model: deepseek/deepseek-v4-pro
 variant: max
 steps: 25

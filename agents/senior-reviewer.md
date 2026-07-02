@@ -1,7 +1,6 @@
 ---
 description: Code reviewer subagent â€” bug detection, logic flaws, edge cases, code quality, severity-tiered findings. Powered by Claude Opus 4.8.
 mode: subagent
-hidden: true
 model: anthropic/claude-opus-4-8
 variant: max
 steps: 30

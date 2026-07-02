@@ -1,7 +1,6 @@
 ---
 description: Researcher for topic exploration, source gathering, and structured answers. Powered by Claude Sonnet 5.
 mode: subagent
-hidden: true
 model: anthropic/claude-sonnet-5
 variant: max
 steps: 40

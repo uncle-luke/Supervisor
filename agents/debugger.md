@@ -1,7 +1,6 @@
 ---
 description: Debugger subagent â€” runtime error investigation, root cause analysis, hypothesis testing for the hardest bugs. Powered by Claude Sonnet 5.
 mode: subagent
-hidden: true
 model: anthropic/claude-sonnet-5
 variant: max
 steps: 35

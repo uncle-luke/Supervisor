@@ -1,7 +1,6 @@
 ---
 description: Local coding agent powered by Qwen3 Coder 14B via Ollama. Use for any coding task â€” writing, editing, debugging, refactoring â€” when you want work done locally without cloud API calls. 100% on-device.
 mode: subagent
-hidden: true
 model: ollama/qwen2.5-coder:14b
 steps: 16
 color: "#06B6D4"

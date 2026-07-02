@@ -1,7 +1,6 @@
 ---
 description: Researcher subagent â€” multi-source investigation, synthesis, contradiction-mapping, gap identification, and actionable recommendations. Powered by Claude Opus 4.8.
 mode: subagent
-hidden: true
 model: anthropic/claude-opus-4-8
 variant: max
 steps: 40

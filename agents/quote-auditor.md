@@ -1,7 +1,6 @@
 ---
 description: Quote auditor for verifying quotations against their sources. Powered by Claude Sonnet 5.
 mode: subagent
-hidden: true
 model: anthropic/claude-sonnet-5
 variant: max
 steps: 25

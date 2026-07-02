@@ -1,7 +1,6 @@
 ---
 description: Security auditor for vulnerability scanning â€” secrets, injections, unsafe dependencies, and common attack vectors. Powered by Claude Sonnet 5.
 mode: subagent
-hidden: true
 model: anthropic/claude-sonnet-5
 variant: max
 steps: 30
