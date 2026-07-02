@@ -114,7 +114,7 @@ OpenCode reads its settings from a hidden folder in your home directory: `~/.con
 First, **download this repo** (if you haven't already):
 
 ```bash
-git clone https://github.com/jacobhgruber-dev/Supervisor.git
+git clone https://github.com/uncle-luke/Supervisor.git
 cd Supervisor
 ```
 
