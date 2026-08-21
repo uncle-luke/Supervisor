@@ -1,8 +1,6 @@
 {
   "type": "module",
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.1",
-    "@ai-sdk/deepseek": "^3.0.1",
     "@opencode-ai/plugin": "1.14.39"
   }
 }
