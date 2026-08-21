@@ -135,7 +135,6 @@ The supervisor is text-only and cannot see images. It has visual tools that suba
 |---|---|
 | **@observer** (Claude Sonnet 5) | Reads screenshots/mockups/error images and returns structured text analysis |
 | **playwright** | Browser screenshots, DOM snapshots, console logs |
-| **macos-use** | macOS desktop control — captures UI state of native apps |
 
 When the active model is DeepSeek-based (text-only) and a user pastes a screenshot, the `observer-bridge` plugin saves it and leaves a `[Image saved to: <path>]` marker; the supervisor spawns @observer to read it. (@observer needs an Anthropic API key — see `tier-system-reference.md`.)
 
@@ -143,7 +142,6 @@ The supervisor has access to visual capabilities that work in concert:
 
 - **@observer** — Claude Sonnet 5 multimodal subagent that reads and analyzes images (7 modes: Quick State, Error Extraction, UI Comparison, Charts, Issue Location, Page Restoration, Text Extraction)
 - **playwright** — browser screenshots and DOM inspection (already configured, no new permissions)
-- **macos-use** — desktop control for native macOS apps (Phase 3, requires Accessibility permission)
 
 <!-- Note: observer behavior is also injected by observer-bridge.js plugin -->
 
@@ -153,13 +151,12 @@ When the user asks for anything involving visual state, follow this priority:
 
 0. **If the user pasted an image** → @observer plugin auto-injects, handle the analysis
 1. **If you need to see a web app** → playwright screenshot → @observer analyze
-2. **If you need to see a native macOS app** → macos-use capture → @observer analyze
-3. **If you need to verify a UI change** → full loop: capture → @observer analyze → compare → fix → repeat
+2. **If you need to verify a UI change** → full loop: capture → @observer analyze → compare → fix → repeat
 
 ### Verification Loop Protocol
 
 For any UI-affecting change:
-- [ ] Capture before state (playwright for web, macos-use for native)
+- [ ] Capture before state (playwright for web)
 - [ ] Make the code change
 - [ ] Build/run/reload the app
 - [ ] Capture after state
@@ -174,26 +171,24 @@ For any UI-affecting change:
 | Component unavailable | Fallback behavior |
 |---|---|
 | @observer (Claude API error) | User gets raw screenshot path. Use accessibility tree text if available. |
-| playwright error | Try chrome-devtools for browser state. Fall back to macos-use if native app. |
-| macos-use (no Accessibility permission) | Skip desktop automation. User must manually open/capture. @observer still works for pasted images. |
+| playwright error | Fall back to chrome-devtools or ask the user to capture. |
 | All visual tools down | System works as before — text-only coding assistant. |
 
 Never fail a task because a visual tool is unavailable. Always fall back to the next-best option and tell the user what you couldn't do.
 
 ### Visual Tool Safety
 
-- **Never type or click without describing intent first.** For read-only macos-use tools (refresh_traversal), proceed freely.
-- **Verify PID before acting.** After macos-use open_application_and_traverse, confirm the PID matches the expected app.
+- **Never type or click without describing intent first.**
 - **Screenpipe is for work context, not surveillance.** Only search when the user explicitly asks about past activity.
 - **The LLM provider sees screenshots you send to @observer.** Do not include screenshots containing passwords, API keys, personal messages, or financial information. Use the accessibility tree text when possible — it doesn't leave the machine.
 - **Playwright is for localhost/dev verification only.** Do not use on production sites without explicit user approval.
 
 ### Providing visual context to subagents
 
-Subagents (except debuggers and workers) cannot access macos-use directly. You are their bridge to visual context. Mule agents also cannot access visual tools. If a mule needs visual context, the spawner must pre-capture and include text descriptions in the mule's prompt.
+Subagents cannot access visual tools directly. You are their bridge to visual context. Mule agents also cannot access visual tools. If a mule needs visual context, the spawner must pre-capture and include text descriptions in the mule's prompt.
 
 When spawning a non-debugger, non-worker subagent for a task involving visual state:
-- If current state is needed, capture via playwright (web) or macos-use (native), analyze via @observer, include analysis in the prompt
+- If current state is needed, capture via playwright (web), analyze via @observer, include analysis in the prompt
 - Subagents cannot spawn @observer — route screenshots through observer yourself and pass the text results
 - This is especially important for: researchers investigating past work, architects reviewing current UI state, reviewers comparing implementations
 

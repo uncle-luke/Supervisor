@@ -89,22 +89,20 @@ Each needs a key or extra install. To enable one, set `"enabled": true` in the `
 | `elevenlabs` | Text-to-speech / voice | Key from https://elevenlabs.io; needs `uv` (`uvx`) |
 | `railway` | Deploy & manage apps | Railway CLI + `railway login` |
 | `screenpipe` | Search 24/7 screen + audio history | Run the screenpipe app (https://screenpi.pe); cross-platform |
-| `macos-automator` | Control native macOS apps (AppleScript/JXA) | macOS only; Node 24+, Automation + Accessibility permission |
 | `yt-dlp` | Download audio/video for transcription | `brew install yt-dlp` or `pip install yt-dlp` |
 | `vercel` | Deploy & manage apps on Vercel | Vercel token — already pre-allowed in the `permission` block |
 | `context7` | Live, version-accurate library/API docs | Works keyless; optional key from https://context7.com |
 | `github` | Manage GitHub issues, PRs, repos | Docker + GitHub token in `GITHUB_PERSONAL_ACCESS_TOKEN` |
-| `macos-use` | Native macOS GUI control | macOS only; binary at `/usr/local/bin` — already pre-allowed in `permission` block |
 | `twenty-first` | 21st.dev component search/retrieval for UI work | Disabled by default; usable by the primary agent when enabled — flip `"enabled": true` and change `twenty-first_*` from `"deny"` to `"allow"` |
 | `a11y-color-contrast` | WCAG color-contrast checks | Flip `"enabled": true`; pre-allowed in the `permission` block |
 
-> **Windows note:** `macos-automator` is macOS-only. For native Windows control, use [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) and add it to `"mcp"` the same opt-in way. `screenpipe` works on Windows.
+> **Windows note:** For native desktop control on Windows, use [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) and add it to `"mcp"` the same opt-in way. `screenpipe` works on Windows.
 
 > **Design MCP gating:** `twenty-first_*` is `"deny"` at the top-level `permission` block by default. To let the primary agent use it, set `"enabled": true` in the `mcp` block and flip the corresponding permission entry to `"allow"`.
 
 ## Permission Block
 
-The `permission` block controls which MCP tools agents are allowed to call. The template pre-approves three servers (`chrome-devtools`, `macos-use`, `vercel`) with `"allow"` entries, plus `a11y-color-contrast_*`. The design tool (`twenty-first_*`) is `"deny"` at the top level, so subagents are denied it by default; the supervisor's agent block carries a matching `"allow"` entry, so it's available to the primary agent when enabled. All other disabled MCPs have no entry in the `permission` block — to enable one, you need **both** changes:
+The `permission` block controls which MCP tools agents are allowed to call. The template pre-approves two servers (`chrome-devtools`, `vercel`) with `"allow"` entries, plus `a11y-color-contrast_*`. The design tool (`twenty-first_*`) is `"deny"` at the top level, so subagents are denied it by default; the supervisor's agent block carries a matching `"allow"` entry, so it's available to the primary agent when enabled. All other disabled MCPs have no entry in the `permission` block — to enable one, you need **both** changes:
 
 1. Set `"enabled": true` inside that MCP's entry in the `mcp` block
 2. Add a corresponding `"<name>_*": "allow"` entry to the `permission` block (or rely on the agent-scoped `"allow"` for the gated design tool)

@@ -266,7 +266,7 @@ These are extras you can ignore until you want them:
 
 Your Supervisor runs on a text-only DeepSeek model, so it can't see images. **Observer** fixes that: it's a vision agent on **Claude Sonnet 5** that ships with the repo (you already copied it in Step 3). Paste a screenshot of an error, a UI bug, or a design mockup directly into the chat, and Observer reads it — extracting the text, locating the problem, and handing the Supervisor a description it can act on.
 
-Observer runs on Anthropic, so it activates with your **Anthropic** key — no extra key or provider blocks to wire up. The observer-bridge plugin only activates in sessions where the primary model is text-only (DeepSeek-based), so Observer runs only where vision is needed. Pair it with `screenpipe` or `macos-automator` (below) and the Supervisor can capture *and* understand on-screen state.
+Observer runs on Anthropic, so it activates with your **Anthropic** key — no extra key or provider blocks to wire up. The observer-bridge plugin only activates in sessions where the primary model is text-only (DeepSeek-based), so Observer runs only where vision is needed. Pair it with `screenpipe` (below) and the Supervisor can capture *and* understand on-screen state.
 
 ### Optional MCP servers (nice-to-haves)
 
@@ -282,20 +282,18 @@ It also includes several optional MCP servers that are **disabled by default**. 
 | **`elevenlabs`** | Text-to-speech / voice generation | Get a key at [elevenlabs.io](https://elevenlabs.io), paste it into `YOUR_ELEVENLABS_KEY`; needs [`uv`](https://docs.astral.sh/uv/) installed |
 | **`railway`** | Deploy & manage apps on Railway | Install the [Railway CLI](https://docs.railway.com/guides/cli) and run `railway login` |
 | **`screenpipe`** | Searches your 24/7 screen + audio history ("what was on screen at 2pm?") | Install & run the [screenpipe](https://screenpi.pe) app (records locally, stays on your machine). Works on macOS, Windows, and Linux. |
-| **`macos-automator`** | Lets agents control native **macOS** apps via AppleScript/JXA — open apps, click buttons, read Mail/Safari, toggle settings | macOS only. Needs Node 24+ and Automation/Accessibility permission (System Settings → Privacy & Security). |
 | **`yt-dlp`** | Download audio/video from YouTube and other sites for transcription/analysis | Needs [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) installed (`brew install yt-dlp` or `pip install yt-dlp`). |
 | **`vercel`** | Deploy & manage apps on Vercel | Get a [Vercel token](https://vercel.com/account/tokens), paste it into `YOUR_VERCEL_TOKEN`. Already pre-allowed in the permission block. |
 | **`context7`** | Live, version-accurate library/API docs so coding agents aren't guessing from old memory | Just flip it on — works keyless. (Optional free key at [context7.com](https://context7.com) for higher rate limits.) |
 | **`github`** | Manage GitHub issues, PRs, and repos directly | Needs [Docker](https://www.docker.com) installed and a [GitHub token](https://github.com/settings/tokens) in `YOUR_GITHUB_TOKEN`. |
-| **`macos-use`** | Native macOS GUI control — mouse, keyboard, accessibility automation | macOS only. Needs the `mcp-server-macos-use` binary at `/usr/local/bin`. Already pre-allowed in the permission block. |
 | **`twenty-first`** | 21st.dev UI component search/retrieval | Flip `"enabled": true` and change the `twenty-first_*` permission entry from `"deny"` to `"allow"` — then it's usable by the primary agent |
 | **`a11y-color-contrast`** | WCAG color-contrast checks | Flip `"enabled": true` — already pre-allowed in the permission block |
 
-> 🪟 **On Windows?** `macos-automator` is macOS-only. For equivalent native desktop control on Windows, use **[CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP)** — follow that repo's setup, then add it to your `"mcp"` block the same way (disabled until you opt in). `screenpipe` already works on Windows.
+> 🪟 **On Windows?** For native desktop control on Windows, use **[CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP)** — follow that repo's setup, then add it to your `"mcp"` block the same way (disabled until you opt in). `screenpipe` already works on Windows.
 
-> 🧠 **Pairs well with Observer.** `screenpipe` and `macos-automator` capture what's on screen; the built-in **Observer** agent (a Claude Sonnet 5 vision agent — see the Observer section above) then *reads* those screenshots and explains them to your text-only Supervisor.
+> 🧠 **Pairs well with Observer.** `screenpipe` captures what's on screen; the built-in **Observer** agent (a Claude Sonnet 5 vision agent — see the Observer section above) then *reads* those screenshots and explains them to your text-only Supervisor.
 
-**How to turn one on** (the "permissions" part): in `opencode.json`, find the server under `"mcp"` and change `"enabled": false` to `"enabled": true`. For a few servers (`chrome-devtools`, `macos-use`, `vercel`), the template already has a matching `"allow"` entry in the `"permission"` block — just flip `enabled`. For the others (elevenlabs, railway, screenpipe, macos-automator, yt-dlp, context7, github), you'll also need to add a corresponding `"<name>_*": "allow"` line to the `"permission"` block. For `twenty-first`, the template has a `"deny"` permission entry at the top level — flip it to `"allow"` alongside `"enabled": true` to let the primary agent use it. For example, to enable railway:
+**How to turn one on** (the "permissions" part): in `opencode.json`, find the server under `"mcp"` and change `"enabled": false` to `"enabled": true`. For a few servers (`chrome-devtools`, `vercel`), the template already has a matching `"allow"` entry in the `"permission"` block — just flip `enabled`. For the others (elevenlabs, railway, screenpipe, yt-dlp, context7, github), you'll also need to add a corresponding `"<name>_*": "allow"` line to the `"permission"` block. For `twenty-first`, the template has a `"deny"` permission entry at the top level — flip it to `"allow"` alongside `"enabled": true` to let the primary agent use it. For example, to enable railway:
 
 ```json
 "mcp": { "railway": { "enabled": true, ... } },

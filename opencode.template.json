@@ -7,7 +7,6 @@
     "supervisor": {
       "permission": {
         "chrome-devtools_*": "allow",
-        "macos-use_*": "allow",
         "screenpipe_search-content": "allow",
         "screenpipe_export-video": "allow",
         "vercel_*": "allow",
@@ -46,11 +45,6 @@
       "command": ["npx", "-y", "screenpipe-mcp@latest"],
       "enabled": false
     },
-    "macos-automator": {
-      "type": "local",
-      "command": ["npx", "-y", "--package", "@steipete/macos-automator-mcp", "macos-automator-mcp"],
-      "enabled": false
-    },
     "yt-dlp": {
       "type": "local",
       "command": ["npx", "-y", "@kevinwatt/yt-dlp-mcp@latest"],
@@ -77,11 +71,6 @@
         "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_TOKEN"
       }
     },
-    "macos-use": {
-      "type": "local",
-      "command": ["/usr/local/bin/mcp-server-macos-use"],
-      "enabled": false
-    },
     "twenty-first": {
       "type": "local",
       "command": ["npx", "-y", "@21st-dev/mcp"],
@@ -95,7 +84,6 @@
   },
   "permission": {
     "chrome-devtools_*": "allow",
-    "macos-use_*": "allow",
     "vercel_*": "allow",
     "twenty-first_*": "deny",
     "a11y-color-contrast_*": "allow"

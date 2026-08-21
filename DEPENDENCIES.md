@@ -107,7 +107,7 @@ The config ships with **one browser/automation MCP server enabled by default** �
 |-----|--------------|
 | `playwright` | Drive a real browser — clicks, forms, login flows |
 
-It also includes **twelve optional MCP servers, disabled by default.** Each needs a key or an extra install, so you opt in only when you want it. To turn one on: set its `"enabled": true` in the `"mcp"` block **and** add a `"<name>_*": "allow"` entry to the `"permission"` block — most optional MCPs have no permission entry yet. (A few are already pre-allowed: `chrome-devtools`, `macos-use`, `vercel`, `a11y-color-contrast`. `twenty-first` has a `"deny"` entry to flip to `"allow"`.)
+It also includes **ten optional MCP servers, disabled by default.** Each needs a key or an extra install, so you opt in only when you want it. To turn one on: set its `"enabled": true` in the `"mcp"` block **and** add a `"<name>_*": "allow"` entry to the `"permission"` block — most optional MCPs have no permission entry yet. (A few are already pre-allowed: `chrome-devtools`, `vercel`, `a11y-color-contrast`. `twenty-first` has a `"deny"` entry to flip to `"allow"`.)
 
 | MCP | What it adds | Setup |
 |-----|--------------|-------|
@@ -115,16 +115,14 @@ It also includes **twelve optional MCP servers, disabled by default.** Each need
 | `elevenlabs` | Text-to-speech / voice generation | Key from [elevenlabs.io](https://elevenlabs.io) → `YOUR_ELEVENLABS_KEY`; needs [`uv`](https://docs.astral.sh/uv/) installed |
 | `railway` | Deploy & manage apps on Railway | Install the [Railway CLI](https://docs.railway.com/guides/cli), then `railway login` |
 | `screenpipe` | Search 24/7 screen + audio history | Install & run the [screenpipe](https://screenpi.pe) app (records locally). Cross-platform. |
-| `macos-automator` | Control native **macOS** apps via AppleScript/JXA | macOS only. Node 24+, plus Automation + Accessibility permission. |
 | `yt-dlp` | Download audio/video for transcription/analysis | `brew install yt-dlp` or `pip install yt-dlp` |
 | `vercel` | Deploy & manage apps on Vercel | Vercel token → `YOUR_VERCEL_TOKEN`. Already pre-allowed in the permission block. |
 | `context7` | Live, version-accurate library/API docs | Works keyless; optional free key from [context7.com](https://context7.com) for higher limits. |
 | `github` | Manage GitHub issues, PRs, repos | [Docker](https://www.docker.com) + a [GitHub token](https://github.com/settings/tokens) → `YOUR_GITHUB_TOKEN`. |
-| `macos-use` | Native macOS GUI control | macOS only; binary at `/usr/local/bin` — already pre-allowed in the permission block |
 | `twenty-first` | 21st.dev component search/retrieval for UI work | Flip `"enabled": true` and change `twenty-first_*` from `"deny"` to `"allow"` — then it's usable by the primary agent |
 | `a11y-color-contrast` | WCAG color-contrast checks | Flip `"enabled": true` — already pre-allowed in the permission block |
 
-**Windows desktop control:** `macos-automator` is macOS-only. On Windows, use [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) (follow its repo setup) and add it to `"mcp"` the same opt-in way. `screenpipe` runs on Windows already.
+**Windows desktop control:** For native desktop control on Windows, use [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) (follow its repo setup) and add it to `"mcp"` the same opt-in way. `screenpipe` runs on Windows already.
 
 Example — enabling Railway:
 
