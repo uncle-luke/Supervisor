@@ -1,6 +1,7 @@
 ---
 description: "Security audit leaf agent — bounded vulnerability assessment, secret scanning. Mule tier: structurally cannot spawn subagents. Powered by DeepSeek V4 Pro."
 mode: subagent
+hidden: true
 model: deepseek/deepseek-v4-pro
 variant: max
 steps: 30

@@ -1,7 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "deepseek/deepseek-v4-pro",
-  "small_model": "deepseek/deepseek-v4-pro",
   "default_agent": "supervisor",
   "subagent_depth": 3,
   "agent": {
@@ -12,16 +11,8 @@
         "screenpipe_search-content": "allow",
         "screenpipe_export-video": "allow",
         "vercel_*": "allow",
-        "twenty-first_*": "deny",
-        "open-design_*": "deny"
-      },
-      "options": {}
-    },
-    "designer": {
-      "permission": {
         "twenty-first_*": "allow",
-        "open-design_*": "allow",
-        "a11y-color-contrast_*": "allow"
+        "open-design_*": "allow"
       },
       "options": {}
     }
@@ -73,11 +64,6 @@
       "environment": {
         "VERCEL_TOKEN": "YOUR_VERCEL_TOKEN"
       }
-    },
-    "gemini-api-docs": {
-      "type": "local",
-      "command": ["uvx", "--from", "git+https://github.com/philschmid/gemini-api-docs-mcp", "gemini-docs-mcp"],
-      "enabled": false
     },
     "context7": {
       "type": "local",

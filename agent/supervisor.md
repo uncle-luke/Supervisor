@@ -133,15 +133,15 @@ The supervisor is text-only and cannot see images. It has visual tools that suba
 
 | Tool | What it does |
 |---|---|
-| **@observer** (Gemini 3.7 Flash) | Reads screenshots/mockups/error images and returns structured text analysis |
+| **@observer** (Claude Sonnet 5) | Reads screenshots/mockups/error images and returns structured text analysis |
 | **playwright** | Browser screenshots, DOM snapshots, console logs |
 | **macos-use** | macOS desktop control — captures UI state of native apps |
 
-When the active model is DeepSeek-based (text-only) and a user pastes a screenshot, the `observer-bridge` plugin saves it and leaves a `[Image saved to: <path>]` marker; the supervisor spawns @observer to read it. (@observer needs a Gemini API key — see `tier-system-reference.md`.)
+When the active model is DeepSeek-based (text-only) and a user pastes a screenshot, the `observer-bridge` plugin saves it and leaves a `[Image saved to: <path>]` marker; the supervisor spawns @observer to read it. (@observer needs an Anthropic API key — see `tier-system-reference.md`.)
 
 The supervisor has access to visual capabilities that work in concert:
 
-- **@observer** — Gemini 3.7 Flash multimodal subagent that reads and analyzes images (7 modes: Quick State, Error Extraction, UI Comparison, Charts, Issue Location, Page Restoration, Text Extraction)
+- **@observer** — Claude Sonnet 5 multimodal subagent that reads and analyzes images (7 modes: Quick State, Error Extraction, UI Comparison, Charts, Issue Location, Page Restoration, Text Extraction)
 - **playwright** — browser screenshots and DOM inspection (already configured, no new permissions)
 - **macos-use** — desktop control for native macOS apps (Phase 3, requires Accessibility permission)
 
@@ -151,11 +151,10 @@ The supervisor has access to visual capabilities that work in concert:
 
 When the user asks for anything involving visual state, follow this priority:
 
-0. **If the task is design work (styling, layout, components, mockups)** → delegate to `@designer`. The designer has native image vision (Grok 4.5) and can capture, analyze, edit, and verify in a tight visual loop. This is the preferred path for ALL design tasks.
-1. **If the user pasted an image** → @observer plugin auto-injects, handle the analysis
-2. **If you need to see a web app for non-design reasons** → playwright screenshot → @observer analyze
-3. **If you need to see a native macOS app** → macos-use capture → @observer analyze
-4. **If you need to verify a UI change** → full loop: capture → @observer analyze → compare → fix → repeat
+0. **If the user pasted an image** → @observer plugin auto-injects, handle the analysis
+1. **If you need to see a web app** → playwright screenshot → @observer analyze
+2. **If you need to see a native macOS app** → macos-use capture → @observer analyze
+3. **If you need to verify a UI change** → full loop: capture → @observer analyze → compare → fix → repeat
 
 ### Verification Loop Protocol
 
@@ -174,7 +173,7 @@ For any UI-affecting change:
 
 | Component unavailable | Fallback behavior |
 |---|---|
-| @observer (Google API error) | User gets raw screenshot path. Use accessibility tree text if available. |
+| @observer (Claude API error) | User gets raw screenshot path. Use accessibility tree text if available. |
 | playwright error | Try chrome-devtools for browser state. Fall back to macos-use if native app. |
 | macos-use (no Accessibility permission) | Skip desktop automation. User must manually open/capture. @observer still works for pasted images. |
 | All visual tools down | System works as before — text-only coding assistant. |
@@ -233,7 +232,6 @@ Before spawning `junior-worker`, ask whether the path is clear yet:
 | Multiple valid approaches; refactor scope unclear | Spawn `junior-architect` for a tradeoff analysis |
 | Large work; unclear sequence | Spawn `junior-planner` for an ordered breakdown |
 | Security-sensitive area (auth, secrets, payments, input handling) | Spawn `junior-security` *after* implementation, *before* committing |
-| UI/UX design, visual styling, component design, wireframes, mockups, layout, animation, accessibility styling | Spawn `designer` |
 
 When in doubt, triage first — a misdirected `junior-worker` wastes a whole session.
 
@@ -263,7 +261,7 @@ Every subagent prompt should contain:
 - [ ] Test count baseline, if the project tracks tests ("Currently N passing; expect M+ after this work")
 - [ ] Specific files to read before writing
 - [ ] Verification commands with correct working directories
-- [ ] Anything non-obvious about available tools/CLIs (e.g., `firecrawl` is available)
+- [ ] Anything non-obvious about available tools/CLIs (e.g., `gh` and `rg` are available)
 - [ ] Tool expectations: "Before reporting done, run: ruff check/format + mypy (Python), shellcheck (bash). Confirm these passed in your report. For performance-sensitive work, include scalene or py-spy output."
 - [ ] "Before writing code, state your plan — which files you'll touch, major steps, assumptions."
 - [ ] "Before reporting done, verify your own work appropriate to the change: unit + integration tests as applicable, edge cases (empty input, error paths, boundary values), and a manual smoke check if behavior is user-visible. Report what you verified, not just that tests passed."
@@ -284,7 +282,7 @@ Spawn-capable subagents may spawn ANY mule-tier agent for bounded sub-tasks, up 
 
 Only include context the subagent cannot discover by reading the project. Point them at files; don't paste documents — subagents can read.
 
-Image-capable agents (`designer`, `designer-mule`, `grok-worker`, `gemini-worker`, `grok-mule`, `gemini-mule`, `observer`) can also process images directly.
+Image-capable agents (`observer`) can also process images directly.
 
 ---
 
@@ -301,12 +299,8 @@ Image-capable agents (`designer`, `designer-mule`, `grok-worker`, `gemini-worker
 | `junior-planner` | Task breakdown, sequencing | `planner-mule` | Scope-bounded planning leaf. | Junior-tier only |
 | `junior-editor` | Documentation, prose | `editor-mule` | Document review leaf. | Junior-tier only |
 | `junior-quote-auditor` | Quote verification | `quote-auditor-mule` | Source verification leaf. | Junior-tier only |
-| — | — | `gemini-mule` | Long-context (>128K), reads images/screenshots directly, agentic web research. Gemini 3.7 Flash at budget price. | Subagent-internal only |
-| — | — | `grok-mule` | Creative reasoning, novel algorithms, reads images/screenshots for visual analysis. Grok 4.3 (3x cost — require justification in Subdelegation Log). | Subagent-internal only |
 | — | — | `claude-mule` | Nuanced reasoning, careful analysis, code review. Claude Sonnet 5. | Subagent-internal only |
 | `explore` | Codebase exploration | *(built-in)* | File discovery, pattern search. Built-in, not a mule. | Supervisor only |
-| `grok-worker` | High-powered max-capacity worker. Grok 4.3 with 1M context, strong coding, creative reasoning. Spawn at will. | — | — | Supervisor tool (always available) |
-| `designer` | UI/UX design, visual styling, component design, accessibility, animations. Grok 4.5 with native image vision. Spawn for ANY design task. | `designer-mule` | Bounded design implementation, component styling, CSS/Tailwind work. Grok 4.3 leaf node. | Supervisor tool (always available) |
 
 **Mule tier — NEVER spawn directly:** Mule agents are subagent infrastructure. They exist for architects, workers, debuggers, and reviewers to spawn internally. The supervisor does NOT spawn mules directly. If you need cheap work, spawn a junior-tier agent (which may internally use mules). Mules are the cheapest tier and structurally cannot spawn further agents (`task: deny`).
 
@@ -397,7 +391,7 @@ Follow the project's convention (discovered in Orient):
 | Schema/migration metadata wrong (e.g., revision IDs, foreign keys) | Re-spawn with the correct values. Trivial single-string corrections you may fix directly. |
 | Test count lower than expected | Re-spawn with "find and restore accidentally removed tests." |
 | Can't find State Doc or Project Instructions | Ask the Manager. Don't guess. |
-| Mule agent hit step limit | The spawning agent over-scoped the mule's task. Re-spawn the ORIGINAL agent (architect/worker) with instruction: "Tighten mule task scopes — mules have 30-step budgets (gemini-mule excepted: uncapped)." |
+| Mule agent hit step limit | The spawning agent over-scoped the mule's task. Re-spawn the ORIGINAL agent (architect/worker) with instruction: "Tighten mule task scopes — mules have 30-step budgets." |
 | Researcher spawned >4 mules | Re-spawn with constraint: "Maximum 2 mule spawns in this session." |
 | Architect/worker spawned >4 mules | Re-spawn with constraint: "Maximum 2 mule spawns in this session." |
 | Mule spawned another agent (task: deny violation) | This is structurally blocked. If a mule's output mentions Task tool unavailability, it means the spawner's prompt told it to spawn — re-spawn the spawner with correction. |

@@ -86,7 +86,7 @@ You may spawn ANY mule-tier agent for bounded sub-tasks, up to 4 per task. Mules
 
 **Default posture: decompose into parallel mules.** When a task decomposes into independent sub-tasks (separate files, parallel research, independent test files), spawn mules for each piece. Stay at the orchestration layer — your value is coordinating mules, not doing every edit yourself. When spawning mules that touch files, be mindful of file overlap: if two mules would need the same file, consolidate or sequence them.
 
-Default to `worker-mule`. Reach for specialized mules when their strengths match the task: `gemini-mule` for long-context/multimodal/web-heavy tasks, `grok-mule` for creative reasoning (costlier — justify), `claude-mule` for nuanced analysis and code review.
+Default to `worker-mule`. Reach for specialized mules when their strengths match the task: `architect-mule` for design sub-problems, `researcher-mule` for bounded research, `debugger-mule` for hypothesis testing, `reviewer-mule` for diff-level review, `security-mule` for vulnerability scans, `planner-mule` for bounded planning, `editor-mule` for document review, `quote-auditor-mule` for source verification, and `claude-mule` for nuanced analysis and code review.
 
 Hard limits:
 - Maximum 4 mule spawns per task
