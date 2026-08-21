@@ -1,6 +1,6 @@
 # Skills (No Pre-Bundled Skills Included)
 
-No skills are bundled with this repo — the only skill shipped is the user's personal `anna` skill (see `skills/anna/SKILL.md`). The repo focuses on the agent orchestration system; skills (custom workflows for specific domains) are yours to add.
+No skills are bundled with this repo — it focuses on the agent orchestration system. Skills (custom workflows for specific domains) are yours to add.
 
 ## What are Skills?
 
