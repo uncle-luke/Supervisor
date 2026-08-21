@@ -289,13 +289,12 @@ It also includes several optional MCP servers that are **disabled by default**. 
 | **`github`** | Manage GitHub issues, PRs, and repos directly | Needs [Docker](https://www.docker.com) installed and a [GitHub token](https://github.com/settings/tokens) in `YOUR_GITHUB_TOKEN`. |
 | **`macos-use`** | Native macOS GUI control — mouse, keyboard, accessibility automation | macOS only. Needs the `mcp-server-macos-use` binary at `/usr/local/bin`. Already pre-allowed in the permission block. |
 | **`twenty-first`** | 21st.dev UI component search/retrieval | Flip `"enabled": true` and change the `twenty-first_*` permission entry from `"deny"` to `"allow"` — then it's usable by the primary agent |
-| **`open-design`** | Open-design UI tooling | Same opt-in as twenty-first — flip `"enabled": true` and change `open-design_*` from `"deny"` to `"allow"` |
 
 > 🪟 **On Windows?** `macos-automator` is macOS-only. For equivalent native desktop control on Windows, use **[CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP)** — follow that repo's setup, then add it to your `"mcp"` block the same way (disabled until you opt in). `screenpipe` already works on Windows.
 
 > 🧠 **Pairs well with Observer.** `screenpipe` and `macos-automator` capture what's on screen; the built-in **Observer** agent (a Claude Sonnet 5 vision agent — see the Observer section above) then *reads* those screenshots and explains them to your text-only Supervisor.
 
-**How to turn one on** (the "permissions" part): in `opencode.json`, find the server under `"mcp"` and change `"enabled": false` to `"enabled": true`. For a few servers (`chrome-devtools`, `macos-use`, `vercel`), the template already has a matching `"allow"` entry in the `"permission"` block — just flip `enabled`. For the others (elevenlabs, railway, screenpipe, macos-automator, yt-dlp, context7, github), you'll also need to add a corresponding `"<name>_*": "allow"` line to the `"permission"` block. For `twenty-first` and `open-design`, the template already has `"deny"` permission entries — flip those to `"allow"` alongside `"enabled": true` to let the primary agent use them. For example, to enable railway:
+**How to turn one on** (the "permissions" part): in `opencode.json`, find the server under `"mcp"` and change `"enabled": false` to `"enabled": true`. For a few servers (`chrome-devtools`, `macos-use`, `vercel`), the template already has a matching `"allow"` entry in the `"permission"` block — just flip `enabled`. For the others (elevenlabs, railway, screenpipe, macos-automator, yt-dlp, context7, github), you'll also need to add a corresponding `"<name>_*": "allow"` line to the `"permission"` block. For `twenty-first`, the template has a `"deny"` permission entry at the top level — flip it to `"allow"` alongside `"enabled": true` to let the primary agent use it. For example, to enable railway:
 
 ```json
 "mcp": { "railway": { "enabled": true, ... } },

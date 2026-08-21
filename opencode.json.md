@@ -100,14 +100,14 @@ Each needs a key or extra install. To enable one, set `"enabled": true` in the `
 
 > **Windows note:** `macos-automator` is macOS-only. For native Windows control, use [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) and add it to `"mcp"` the same opt-in way. `screenpipe` works on Windows.
 
-> **Design MCP gating:** `twenty-first_*` and `open-design_*` are `"deny"` at the top-level `permission` block by default. To let the primary agent use them, set `"enabled": true` in the `mcp` block and flip the corresponding permission entries to `"allow"`. The template does not ship an `open-design` MCP server definition (it is path-local); add your own server entry if you use open-design, and keep the permission keys.
+> **Design MCP gating:** `twenty-first_*` is `"deny"` at the top-level `permission` block by default. To let the primary agent use it, set `"enabled": true` in the `mcp` block and flip the corresponding permission entry to `"allow"`.
 
 ## Permission Block
 
-The `permission` block controls which MCP tools agents are allowed to call. The template pre-approves three servers (`chrome-devtools`, `macos-use`, `vercel`) with `"allow"` entries, plus `a11y-color-contrast_*`. Design tools (`twenty-first_*`, `open-design_*`) are `"deny"` at the top level, so subagents are denied them by default; the supervisor's agent block carries matching `"allow"` entries, so they're available to the primary agent when enabled. All other disabled MCPs have no entry in the `permission` block — to enable one, you need **both** changes:
+The `permission` block controls which MCP tools agents are allowed to call. The template pre-approves three servers (`chrome-devtools`, `macos-use`, `vercel`) with `"allow"` entries, plus `a11y-color-contrast_*`. The design tool (`twenty-first_*`) is `"deny"` at the top level, so subagents are denied it by default; the supervisor's agent block carries a matching `"allow"` entry, so it's available to the primary agent when enabled. All other disabled MCPs have no entry in the `permission` block — to enable one, you need **both** changes:
 
 1. Set `"enabled": true` inside that MCP's entry in the `mcp` block
-2. Add a corresponding `"<name>_*": "allow"` entry to the `permission` block (or rely on agent-scoped allow for gated design tools)
+2. Add a corresponding `"<name>_*": "allow"` entry to the `permission` block (or rely on the agent-scoped `"allow"` for the gated design tool)
 
 Skipping either step leaves the MCP unavailable. Reverse the steps to disable a built-in MCP (set `enabled: false` and remove its permission entry).
 

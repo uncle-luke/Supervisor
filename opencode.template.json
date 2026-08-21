@@ -11,8 +11,7 @@
         "screenpipe_search-content": "allow",
         "screenpipe_export-video": "allow",
         "vercel_*": "allow",
-        "twenty-first_*": "allow",
-        "open-design_*": "allow"
+        "twenty-first_*": "allow"
       },
       "options": {}
     }
@@ -99,7 +98,6 @@
     "macos-use_*": "allow",
     "vercel_*": "allow",
     "twenty-first_*": "deny",
-    "open-design_*": "deny",
     "a11y-color-contrast_*": "allow"
   },
   "compaction": {

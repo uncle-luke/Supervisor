@@ -124,8 +124,6 @@ It also includes **twelve optional MCP servers, disabled by default.** Each need
 | `twenty-first` | 21st.dev component search/retrieval for UI work | Flip `"enabled": true` and change `twenty-first_*` from `"deny"` to `"allow"` — then it's usable by the primary agent |
 | `a11y-color-contrast` | WCAG color-contrast checks | Flip `"enabled": true` — already pre-allowed in the permission block |
 
-> The template also reserves `open-design_*` permission keys (denied by default, allowed on the supervisor when flipped to `"allow"`) but ships no `open-design` MCP server definition — add your own server entry if you use open-design.
-
 **Windows desktop control:** `macos-automator` is macOS-only. On Windows, use [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) (follow its repo setup) and add it to `"mcp"` the same opt-in way. `screenpipe` runs on Windows already.
 
 Example — enabling Railway:
