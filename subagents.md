@@ -42,7 +42,7 @@ Takes a design and sequences the work. Complements architect (what → how → w
 
 | Agent | Model | Steps | Color | Permissions |
 |-------|-------|-------|-------|-------------|
-| `planner` | Claude Sonnet 5 | 25 | `#C4B5FD` | Read-only |
+| `planner` | Claude Sonnet 5 | 25 | `#A78BFA` | Read-only |
 
 **When to use**: Task breakdown, dependency mapping, milestone planning, effort estimation.
 
@@ -56,7 +56,7 @@ Finds bugs, logic errors, style issues, and security concerns in code. Runs auto
 
 | Agent | Model | Steps | Color | Permissions |
 |-------|-------|-------|-------|-------------|
-| `reviewer` | Claude Sonnet 5 | 30 | `#FCA5A5` | Read-only + bash |
+| `reviewer` | Claude Sonnet 5 | 30 | `#F87171` | Read-only + bash |
 
 **When to use**: Pre-merge review, PR feedback, catching edge cases and logic flaws.
 
@@ -68,7 +68,7 @@ Chases bugs that are happening right now — error messages, stack traces, produ
 
 | Agent | Model | Steps | Color | Permissions |
 |-------|-------|-------|-------|-------------|
-| `debugger` | Claude Sonnet 5 | 35 | `#FB7185` | Full (edit, bash, web, playwright) |
+| `debugger` | Claude Sonnet 5 | 35 | `#EF4444` | Full (edit, bash, web, playwright) |
 
 **When to use**: Something broke. Error logs, crash reports, mysterious behavior.
 
@@ -132,7 +132,7 @@ The go-to for any task that doesn't fit a specialized role. Full access to edit 
 
 | Agent | Model | Steps | Color | Permissions |
 |-------|-------|-------|-------|-------------|
-| `worker` | Claude Sonnet 5 | 50 | `#A5B4FC` | Full |
+| `worker` | Claude Sonnet 5 | 50 | `#818CF8` | Full |
 
 **When to use**: Implementation, feature building, test writing, migrations, any general task.
 

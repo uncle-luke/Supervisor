@@ -3,6 +3,7 @@ description: Local coding agent via Ollama. Placeholder — configure before use
 mode: subagent
 model: ollama/qwen2.5-coder:14b
 steps: 16
+color: "#10B981"
 permission:
   task:
     "*": deny

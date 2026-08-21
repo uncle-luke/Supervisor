@@ -20,7 +20,7 @@ try {
   }
 } catch {}
 
-const BRIDGE_PROVIDERS = ["deepseek"]
+const BRIDGE_PROVIDERS = ["deepseek", "ollama"]
 const supportsImage = new Map()
 const injectedSessions = new Set()
 

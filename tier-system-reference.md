@@ -56,7 +56,7 @@ mode: subagent
 model: anthropic/claude-sonnet-5
 variant: max
 steps: 25
-color: "#7B61FF"
+color: "#3B82F6"
 permission:
   edit: allow
   bash: deny
@@ -126,7 +126,7 @@ mode: subagent
 model: anthropic/claude-sonnet-5
 variant: max
 steps: 30
-color: "#B91C1C"
+color: "#DC2626"
 permission:
   edit: deny
   bash: allow
@@ -161,7 +161,7 @@ mode: subagent
 model: anthropic/claude-sonnet-5
 variant: max
 steps: 40
-color: "#34D399"
+color: "#6EE7B7"
 permission:
   edit: allow
   bash: allow
@@ -180,7 +180,7 @@ mode: subagent
 model: anthropic/claude-sonnet-5
 variant: max
 steps: 25
-color: "#FB923C"
+color: "#FDBA74"
 permission:
   edit: deny
   bash: deny

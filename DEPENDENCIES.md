@@ -10,7 +10,7 @@ The bare minimum. Install these and you have a working supervisor.
 
 | What | Why | How |
 |------|-----|-----|
-| **OpenCode** | The app itself | `npm install -g opencode` |
+| **OpenCode** | The app itself | `npm install -g opencode-ai` |
 | **DeepSeek API key** | Powers the supervisor, all 9 junior subagents, and the 9 DeepSeek mules | [platform.deepseek.com/api_keys](https://platform.deepseek.com/api_keys) |
 | **Node.js** | Provider packages, MCP servers via npx | `brew install node` |
 
@@ -107,7 +107,7 @@ The config ships with **one browser/automation MCP server enabled by default** �
 |-----|--------------|
 | `playwright` | Drive a real browser — clicks, forms, login flows |
 
-It also includes **twelve optional MCP servers, disabled by default.** Each needs a key or an extra install, so you opt in only when you want it. To turn one on: set its `"enabled": true` in the `"mcp"` block **and** change its line in the `"permission"` block from `"deny"` to `"allow"`.
+It also includes **twelve optional MCP servers, disabled by default.** Each needs a key or an extra install, so you opt in only when you want it. To turn one on: set its `"enabled": true` in the `"mcp"` block **and** add a `"<name>_*": "allow"` entry to the `"permission"` block — most optional MCPs have no permission entry yet. (A few are already pre-allowed: `chrome-devtools`, `macos-use`, `vercel`, `a11y-color-contrast`. `twenty-first` has a `"deny"` entry to flip to `"allow"`.)
 
 | MCP | What it adds | Setup |
 |-----|--------------|-------|

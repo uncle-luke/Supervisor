@@ -8,7 +8,7 @@ Skills are specialized instruction sets that extend agent capabilities. In openc
 
 ## Examples of Skills You Might Add
 
-- **Firecrawl** — web scraping, search, and structured data extraction
+- **A web-scraping skill** — scraping, search, and structured data extraction
 - **ElevenLabs** — music and audio generation
 - **Stripe** — payment integration best practices
 - **PDF/Document parsing** — convert local files to markdown

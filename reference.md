@@ -125,7 +125,7 @@ Include any slash command anywhere in your message. The agent shifts behavior fo
 /explain How does the auth middleware work in this Express app?
 ```
 
-Mode switching is built into the root `AGENTS.md`. No separate copy needed.
+Mode switching is built into the Supervisor system: the slash commands are defined in `agent/supervisor.md` (which the Supervisor loads automatically), with the full catalog in `addons/open-code-modes/`. The root `AGENTS.md` has no mode section — it provides the general behavioral guidelines only.
 
 ---
 

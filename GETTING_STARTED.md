@@ -78,7 +78,7 @@ That's the whole concept. Now let's get one.
 In your terminal, paste this and press Enter:
 
 ```bash
-npm install -g opencode
+npm install -g opencode-ai
 ```
 
 **Did it work?** Run:
@@ -289,6 +289,7 @@ It also includes several optional MCP servers that are **disabled by default**. 
 | **`github`** | Manage GitHub issues, PRs, and repos directly | Needs [Docker](https://www.docker.com) installed and a [GitHub token](https://github.com/settings/tokens) in `YOUR_GITHUB_TOKEN`. |
 | **`macos-use`** | Native macOS GUI control — mouse, keyboard, accessibility automation | macOS only. Needs the `mcp-server-macos-use` binary at `/usr/local/bin`. Already pre-allowed in the permission block. |
 | **`twenty-first`** | 21st.dev UI component search/retrieval | Flip `"enabled": true` and change the `twenty-first_*` permission entry from `"deny"` to `"allow"` — then it's usable by the primary agent |
+| **`a11y-color-contrast`** | WCAG color-contrast checks | Flip `"enabled": true` — already pre-allowed in the permission block |
 
 > 🪟 **On Windows?** `macos-automator` is macOS-only. For equivalent native desktop control on Windows, use **[CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP)** — follow that repo's setup, then add it to your `"mcp"` block the same way (disabled until you opt in). `screenpipe` already works on Windows.
 
