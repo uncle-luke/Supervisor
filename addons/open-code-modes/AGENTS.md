@@ -97,7 +97,7 @@ After the request, automatically return to normal careful Karpathy mode.
 
 ## Subagent Spawning Rules (Always Active)
 
-The Task tool can spawn specialized subagents (27 across 9 roles at 3 tiers, plus the multimodal `observer`. See `reference.md` for the full catalog; an optional `grok-worker` addon adds one more).
+The Task tool can spawn specialized subagents (27 across 9 roles at 3 tiers, plus 10 mule-tier leaf agents, the multimodal `observer`, and two optional local Ollama agents — `local-coder` and `local-reasoner`. See `reference.md` for the full catalog).
 
 **When to delegate (for primary agents working without the supervisor):** Spawn a subagent when the work benefits from a fresh context window — heavy file exploration, research that would clutter your reasoning, focused tasks like quote auditing or security review, or work that maps cleanly to a specialized role. Self-execute trivial tasks and tightly-scoped edits where delegation would add more overhead than benefit. When the supervisor is active, follow the supervisor's delegation rules in `agent/supervisor.md` instead.
 

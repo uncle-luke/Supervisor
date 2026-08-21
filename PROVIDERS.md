@@ -1,6 +1,6 @@
 # 🔑 Provider Setup Guide
 
-The Supervisor system needs API keys to power its agents. This guide walks through setting up each provider. All four can be configured in under 10 minutes total.
+The Supervisor system needs API keys to power its agents. This guide walks through setting up each provider. Both cloud providers can be configured in under 10 minutes total.
 
 ---
 
@@ -33,6 +33,8 @@ The Supervisor system needs API keys to power its agents. This guide walks throu
 **What it powers:**
 - **Mid tier** — 9 agents on Claude Sonnet 5 (`worker`, `architect`, `reviewer`, etc.)
 - **Senior tier** — 9 agents on Claude Opus 5 (`senior-worker`, `senior-architect`, etc.)
+- **Observer** — the multimodal screenshot-reading agent (Claude Sonnet 5)
+- **claude-mule** — Anthropic mule-tier leaf agent (Claude Sonnet 5, variant: max)
 
 **Cost:** More expensive than DeepSeek. Use deliberately — the Supervisor defaults to junior (DeepSeek) agents and only escalates to mid/senior when you explicitly ask.
 
@@ -50,61 +52,26 @@ The Supervisor system needs API keys to power its agents. This guide walks throu
 - **OpenCode Desktop:** Settings → Providers → Anthropic → Paste the key.
 - **CLI:** Run `opencode auth login`, choose **Anthropic**, paste the key.
 
-> Once connected, the mid and senior agents (all 18 files, already installed) activate automatically. You can say "use the senior reviewer" and the agent picks it up without any further configuration.
+> Once connected, the mid and senior agents plus Observer and claude-mule (20 files, already installed) activate automatically. You can say "use the senior reviewer" and the agent picks it up without any further configuration.
 
 ---
 
-## Tier 3: Google / Gemini (Recommended)
+## Tier 3: Ollama (Optional, Local)
 
 **What it powers:**
-- `gemini-worker` — full-access Gemini agent (Gemini 3.7 Flash)
-- `gemini-mule` — leaf agent for long-context, multimodal, or web-heavy tasks (Gemini 3.7 Flash)
-- **Observer** — screenshot reading / multimodal vision agent (Gemini 3.7 Flash)
+- `local-coder` — on-device coding agent (qwen2.5-coder:14b)
+- `local-reasoner` — on-device reasoning agent (gemma3:12b)
 
-**Cost:** Moderate. Cheaper than Anthropic, pricier than DeepSeek.
+**Cost:** Free — models run on your own machine; you only pay in local compute.
 
-**Sign up:** [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+**Sign up:** [ollama.com](https://ollama.com)
 
 **Steps:**
 
-1. Sign in with your Google account.
-2. Click **Create API Key**.
-3. Copy the key.
+1. Install Ollama from the link above.
+2. Pull the models: `ollama pull qwen2.5-coder:14b` and `ollama pull gemma3:12b`.
 
-**Connect the key:**
-
-- **OpenCode Desktop:** Settings → Providers → Google → Paste the key.
-- **CLI:** Run `opencode auth login`, choose **Google**, paste the key.
-
-> The `gemini-worker` and `gemini-mule` agent files ship with the repo and activate once the key is present.
-
----
-
-## Tier 4: xAI / Grok (Optional)
-
-**What it powers:**
-- `grok-worker` — alternative-model worker on Grok 4.3 (requires installing the addon from `addons/grok-worker/`)
-- `grok-mule` — leaf agent for creative reasoning and complex coding (3x the cost of `worker-mule` — use sparingly)
-- `designer` — UI/UX design agent on Grok 4.5 with native image vision (ships in `agents/`)
-- `designer-mule` — bounded design leaf on Grok 4.3 (ships in `agents/`)
-
-**Cost:** Moderate. The Grok worker addon is optional and independent of the core system.
-
-**Sign up:** [console.x.ai](https://console.x.ai)
-
-**Steps:**
-
-1. Sign up at the link above.
-2. Add credit under **Billing**.
-3. Create an API key under **API Keys**.
-4. Copy the key.
-
-**Connect the key:**
-
-- **OpenCode Desktop:** Settings → Providers → xAI → Paste the key.
-- **CLI:** Run `opencode auth login`, choose **xAI**, paste the key.
-
-> To use `grok-worker`, you must also install the addon — copy `addons/grok-worker/grok-worker.md` into `~/.config/opencode/agents/`. See `addons/grok-worker/README.md` for full instructions.
+> Ollama is the only `provider` block in the template config — local/custom providers require a provider block because they are not built into OpenCode. No API key is involved.
 
 ---
 
@@ -112,12 +79,11 @@ The Supervisor system needs API keys to power its agents. This guide walks throu
 
 | Provider | What It Unlocks | Cost Tier | Setup Time |
 |----------|----------------|-----------|------------|
-| **DeepSeek** | Supervisor + 9 junior subagents (the whole system) | $ (cheapest) | ~2 min |
-| **Anthropic** | 9 mid + 9 senior subagents | $$$ (priciest) | ~3 min |
-| **Google** | gemini-worker + gemini-mule + Observer vision | $$ (moderate) | ~2 min |
-| **xAI** | grok-worker + grok-mule + designer + designer-mule | $$ (moderate) | ~3 min |
+| **DeepSeek** | Supervisor + 9 junior subagents + 9 DeepSeek mules (the whole system) | $ (cheapest) | ~2 min |
+| **Anthropic** | 9 mid + 9 senior subagents + Observer + claude-mule | $$$ (priciest) | ~3 min |
+| **Ollama (local)** | Optional local agents (`local-coder`, `local-reasoner`) | Free (local compute) | ~5 min |
 
-**Architecture in one sentence:** The Supervisor runs on DeepSeek. It spawns junior agents on DeepSeek by default. Mid and senior agents (Anthropic), Gemini agents (Google), and Grok agents (xAI) sit ready and activate as soon as their key is connected. No config changes needed — the agent files are already installed.
+**Architecture in one sentence:** The Supervisor runs on DeepSeek. It spawns junior agents on DeepSeek by default. Mid and senior agents, Observer, and claude-mule (Anthropic) sit ready and activate as soon as the Anthropic key is connected. No config changes needed — the agent files are already installed.
 
 ---
 
@@ -125,7 +91,7 @@ The Supervisor system needs API keys to power its agents. This guide walks throu
 
 When you connect a key through OpenCode Desktop or `opencode auth login`, the key is stored in a secure internal file (`~/.local/share/opencode/auth.json`). OpenCode handles the provider wiring internally.
 
-A `"provider"` block for a cloud provider is **deep-merged into the built-in (models.dev) definition** — it never removes the credentials stored in `~/.local/share/opencode/auth.json`. The real risks of adding one: `options.apiKey` shadows your stored key, `options.baseURL` overrides the endpoint and can break calls, and `blacklist`/`whitelist` hide models. Since none of that is ever needed for a plain cloud connection, the template config in this repo intentionally includes **no provider blocks for cloud providers** (DeepSeek, Anthropic, Google, xAI). It includes exactly one provider block — `ollama`, a local custom provider — because local/custom providers are the legitimate exception: they require a provider block since they are not built into OpenCode.
+A `"provider"` block for a cloud provider is **deep-merged into the built-in (models.dev) definition** — it never removes the credentials stored in `~/.local/share/opencode/auth.json`. The real risks of adding one: `options.apiKey` shadows your stored key, `options.baseURL` overrides the endpoint and can break calls, and `blacklist`/`whitelist` hide models. Since none of that is ever needed for a plain cloud connection, the template config in this repo intentionally includes **no provider blocks for cloud providers** (DeepSeek, Anthropic). It includes exactly one provider block — `ollama`, a local custom provider — because local/custom providers are the legitimate exception: they require a provider block since they are not built into OpenCode.
 
 If you see a `"provider"` block for a cloud provider in any config template, delete it — you don't need it. (The one exception: blocks for local/custom providers like ollama, which are required.) A provider block is also the legitimate way to intentionally customize a built-in provider — e.g. a `baseURL` override — but you never need one just to connect a key.
 
@@ -135,7 +101,7 @@ If you see a `"provider"` block for a cloud provider in any config template, del
 
 **You only need DeepSeek to start.** The entire system — Supervisor + all 9 junior agents — runs on DeepSeek alone. That one key (and $2 of credit) gets you a fully functional AI agent team.
 
-Add Anthropic, Google, or xAI keys later at your own pace. The agent files are already in place; they simply activate when the key appears. No rewiring, no config edits.
+Add an Anthropic key (or set up Ollama for local agents) later at your own pace. The agent files are already in place; they simply activate when the key appears. No rewiring, no config edits.
 
 ---
 
@@ -145,9 +111,7 @@ When configuring providers manually or writing agent frontmatter:
 
 | Provider | Model ID | Agent Files |
 |----------|----------|-------------|
-| DeepSeek | `deepseek/deepseek-v4-pro` | `supervisor.md`, all `junior-*.md` |
-| Anthropic (Sonnet) | `anthropic/claude-sonnet-5` | `worker.md`, `architect.md`, etc. |
+| DeepSeek | `deepseek/deepseek-v4-pro` | `supervisor.md`, all `junior-*.md`, the 9 DeepSeek `*-mule.md` files |
+| Anthropic (Sonnet) | `anthropic/claude-sonnet-5` | `worker.md`, `architect.md`, etc.; `observer.md`; `claude-mule.md` |
 | Anthropic (Opus) | `anthropic/claude-opus-5` | all `senior-*.md` |
-| Google | `google/gemini-3.7-flash` | `gemini-worker.md`, `gemini-mule.md`, `observer.md` |
-| xAI (Grok) | `xai/grok-4.3` | `grok-worker.md` (addon), `grok-mule.md`, `designer-mule.md` |
-| xAI (Grok 4.5) | `xai/grok-4.5` | `designer.md` |
+| Ollama (local) | `ollama/qwen2.5-coder:14b`, `ollama/gemma3:12b` | `local-coder.md`, `local-reasoner.md` |

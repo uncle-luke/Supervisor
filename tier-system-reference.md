@@ -388,10 +388,8 @@ Complete configuration for all 9 roles across all 3 escalation tiers:
 | DeepSeek | `deepseek/deepseek-v4-pro` | `@ai-sdk/openai-compatible` (via models.dev) |
 | Anthropic (Sonnet) | `anthropic/claude-sonnet-5` | `@ai-sdk/anthropic` |
 | Anthropic (Opus) | `anthropic/claude-opus-5` | `@ai-sdk/anthropic` |
-| Google (gemini-mule) | `google/gemini-3.7-flash` | `@ai-sdk/google` |
-| Google (Observer) | `google/gemini-3.7-flash` | `@ai-sdk/google` |
-| Google (gemini-worker) | `google/gemini-3.7-flash` | `@ai-sdk/google` |
-| xAI (Grok) | `xai/grok-4.3` | `@ai-sdk/xai` |
+| Ollama (local-coder) | `ollama/qwen2.5-coder:14b` | — |
+| Ollama (local-reasoner) | `ollama/gemma3:12b` | — |
 
 ## Agent Directory Layout
 
@@ -418,7 +416,6 @@ OpenCode loads agent markdown from both `~/.config/opencode/agent/` and `~/.conf
      ├── planner.md
      ├── reviewer.md
      ├── debugger.md
-     ├── designer.md
      ├── security.md
      ├── editor.md
      ├── researcher.md
@@ -443,20 +440,15 @@ OpenCode loads agent markdown from both `~/.config/opencode/agent/` and `~/.conf
     ├── planner-mule.md
     ├── editor-mule.md
     ├── quote-auditor-mule.md
-     ├── gemini-mule.md
-     ├── grok-mule.md
-     ├── claude-mule.md
-     ├── designer-mule.md
+    ├── claude-mule.md
      │
-     ├── observer.md           # Multimodal Observer (Gemini 3.7 Flash)
+     ├── observer.md           # Multimodal Observer (Claude Sonnet 5, multimodal)
     │
-    ├── gemini-worker.md      # Addon worker (Gemini 3.7 Flash)
-    ├── grok-worker.md        # Addon worker (Grok 4.3)
     ├── local-coder.md        # Ollama placeholder (configure before use)
     └── local-reasoner.md     # Ollama placeholder (configure before use)
 ```
 
-(The optional `grok-worker` addon under `addons/` has a mirror copy of `grok-worker.md` plus a setup README — the copy in `agents/` is the one OpenCode loads. `local-coder` and `local-reasoner` are Ollama placeholders, not production-ready.)
+(`local-coder` and `local-reasoner` are Ollama placeholders, not production-ready.)
 
 ## Config Requirement: `subagent_depth: 3`
 
@@ -482,22 +474,21 @@ When you say "send this to the architect," the Supervisor picks `architect` (Son
 
 ## Starting Simple
 
-The repo ships with all 4 tiers already configured — 46 agent files in `agents/` (plus the Supervisor primary agent) across 9 roles. Scaling down is just about which API keys you configure:
+The repo ships with all 4 tiers already configured — 40 subagent files in `agents/` (plus the Supervisor primary agent). Scaling down is just about which API keys you configure:
 
-1. **DeepSeek only (junior tier + most mules)** — one key, one model, works for everything. The mid and senior agent files sit unused until you add their API keys.
-2. **Add Anthropic (mid + senior tiers + claude-mule)** — connect your Anthropic key with `opencode auth login` and the bare-name agents (`worker`, `architect`, etc.) + all `senior-*` agents + `claude-mule` become available.
-3. **Add Google (Observer + Gemini)** — connect your Google key and `observer` + `gemini-mule` + `gemini-worker` activate.
-4. **Add xAI (Grok)** — connect your xAI key and `grok-mule` + `grok-worker` + `designer` + `designer-mule` activate.
-5. **Full 4-tier, all providers** — all 46 agents active, automatic escalation from junior to mid/senior when warranted.
+1. **DeepSeek only (junior tier + the 9 DeepSeek mules)** — one key, one model, works for everything. The mid and senior agent files sit unused until you add their API keys.
+2. **Add Anthropic (mid + senior tiers + observer + claude-mule)** — connect your Anthropic key with `opencode auth login` and the bare-name agents (`worker`, `architect`, etc.) + all `senior-*` agents + `observer` + `claude-mule` become available.
+3. **Add Ollama (optional local agents)** — install Ollama and pull `qwen2.5-coder:14b` and `gemma3:12b` to use `local-coder` and `local-reasoner`.
+4. **Full roster, all providers** — all 41 agents (Supervisor + 40 subagents) active, automatic escalation from junior to mid/senior when warranted.
 
 ---
 
 ## Mule Tier (Built In)
 
-Beyond the 3 escalation tiers, the repo also ships with **13 mule-tier agents** — safe-to-spawn leaf workers whose defining invariant is that **mules can never spawn further agents** (`task: {"*": "deny"}`). This guarantees termination: any agent that spawns a mule knows the work ends there.
+Beyond the 3 escalation tiers, the repo also ships with **10 mule-tier agents** — safe-to-spawn leaf workers whose defining invariant is that **mules can never spawn further agents** (`task: {"*": "deny"}`). This guarantees termination: any agent that spawns a mule knows the work ends there. All mules are `hidden: true`, so they never appear in the GUI agent selector; non-mule subagents are visible by design.
 
 Mules are subagent infrastructure. The supervisor never spawns mules directly — they exist for architects, workers, debuggers, and reviewers to spawn internally for bounded sub-tasks.
 
-All 13 mule agents use the `mode: subagent` frontmatter with `task: {"*": "deny"}`. Twelve use 30-step limits; `gemini-mule` is uncapped — Google's API rejects the max-steps wrap-up request, so its cap must never trigger. Nine are DeepSeek V4 Pro (`worker-mule`, `architect-mule`, `researcher-mule`, `debugger-mule`, `reviewer-mule`, `security-mule`, `planner-mule`, `editor-mule`, `quote-auditor-mule`). Four are cross-provider: `gemini-mule` (Gemini 3.7 Flash), `grok-mule` (Grok 4.3), `claude-mule` (Claude Sonnet 5), and `designer-mule` (Grok 4.3).
+All 10 mule agents use the `mode: subagent` frontmatter with `task: {"*": "deny"}` and 30-step limits. Nine are DeepSeek V4 Pro (`worker-mule`, `architect-mule`, `researcher-mule`, `debugger-mule`, `reviewer-mule`, `security-mule`, `planner-mule`, `editor-mule`, `quote-auditor-mule`). One is Anthropic: `claude-mule` (Claude Sonnet 5).
 
 > ⚠️ **Mules require `subagent_depth >= 3`.** The Supervisor spawns a subagent (depth 2), which spawns a mule (depth 3). Without `"subagent_depth": 3` in `opencode.json`, the mule spawn will be silently blocked.

@@ -181,14 +181,14 @@
   <div class="wrap">
     <span class="badge-pill">★ Beginner-friendly · ~15 minutes · ~$1 to start</span>
     <h1>Build your own AI<br>coding team.</h1>
-    <p class="sub">The <b>Supervisor</b> turns OpenCode into a manager that plans your work, delegates to 46 specialist agents, reviews their output, and reports back. You talk to one agent — it runs the whole team.</p>
+    <p class="sub">The <b>Supervisor</b> turns OpenCode into a manager that plans your work, delegates to 40 specialist subagents, reviews their output, and reports back. You talk to one agent — it runs the whole team.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="GETTING_STARTED.md">📖 Read the Zero-to-Hero Guide</a>
       <a class="btn btn-ghost" href="#start">⚡ Quick Start</a>
     </div>
     <div class="stat-row">
       <span><b>1</b> API key to start</span>
-      <span><b>46</b> specialist agents</span>
+      <span><b>40</b> subagents / <b>41</b> agents total (1 Supervisor + 40 subagents)</span>
       <span><b>4</b> power tiers</span>
       <span><b>$0</b> for the software</span>
     </div>
@@ -258,7 +258,7 @@
         <div>
           <h3>Copy the files into place</h3>
           <p>Download the repo, then put the pieces where OpenCode looks for them.</p>
-          <div class="code"><button class="copy">Copy</button>git clone https://github.com/jacobhgruber-dev/Supervisor.git
+          <div class="code"><button class="copy">Copy</button>git clone https://github.com/uncle-luke/Supervisor.git
 cd Supervisor
 mkdir -p ~/.config/opencode/agent ~/.config/opencode/agents
 # If you already configured providers in Desktop (Settings → Providers), skip the opencode.template.json copy — you only need the agents, plugin, and AGENTS.md.
@@ -279,7 +279,7 @@ cp AGENTS.md     ~/.config/opencode/AGENTS.md</div>
           <h3>Connect your key (no file editing)</h3>
           <p>Let OpenCode store your key securely — it never goes in the repo config.</p>
           <div class="code"><button class="copy">Copy</button>opencode auth login</div>
-          <p style="margin-top:10px;">Choose <b>DeepSeek</b> (or <b>Other</b> → <code>deepseek</code>) and paste your <code>sk-...</code> key. Later, run it again and choose <b>Anthropic</b> to unlock the Claude tiers + Observer.</p>
+          <p style="margin-top:10px;">Choose <b>DeepSeek</b> (or <b>Other</b> → <code>deepseek</code>) and paste your <code>sk-...</code> key. Later, run it again and choose <b>Anthropic</b> to unlock the Claude tiers + Observer (Claude Sonnet 5).</p>
         </div>
       </div>
 
@@ -324,7 +324,7 @@ cp AGENTS.md     ~/.config/opencode/AGENTS.md</div>
       </tbody>
     </table>
     <div class="callout warn" style="margin-top:18px;">
-      All 46 agent files already ship in the repo. The Claude-powered ones simply sit unused until you connect an Anthropic key with <code>opencode auth login</code>. Full details in the <a href="GETTING_STARTED.md">guide</a>.
+      All 41 agent files (1 Supervisor + 40 subagents) already ship in the repo. The Claude-powered ones simply sit unused until you connect an Anthropic key with <code>opencode auth login</code>. Full details in the <a href="GETTING_STARTED.md">guide</a>.
     </div>
   </div>
 </section>
@@ -349,7 +349,7 @@ cp AGENTS.md     ~/.config/opencode/AGENTS.md</div>
     </details>
     <details>
       <summary>What are the “mcp” entries in the config? Do I need them?</summary>
-      <p>Two browser tools (<code>playwright</code>, <code>chrome-devtools</code>) ship enabled and need no keys. Seven more (<code>firecrawl</code>, <code>elevenlabs</code>, <code>railway</code>, <code>screenpipe</code> for screen history, <code>macos-automator</code> for native Mac control, <code>context7</code> for live library docs, and <code>github</code> for issues/PRs) are optional nice-to-haves, <b>disabled by default</b> — turn one on only if you want it. (On Windows, swap <code>macos-automator</code> for <a href="https://github.com/CursorTouch/Windows-MCP">Windows-MCP</a>.) The Supervisor runs perfectly without any of them. See the <a href="GETTING_STARTED.md">guide</a> for how to enable one.</p>
+      <p>One browser tool (<code>playwright</code>) ships enabled and needs no key. The rest (<code>chrome-devtools</code>, <code>elevenlabs</code>, <code>railway</code>, <code>screenpipe</code> for screen history, <code>macos-automator</code> for native Mac control, <code>context7</code> for live library docs, <code>github</code> for issues/PRs, and the design tools <code>twenty-first</code> + <code>open-design</code>) are optional nice-to-haves, <b>disabled by default</b> — turn one on only if you want it. The design MCPs (<code>twenty-first</code>, <code>open-design</code>) are available to the primary agent (the Supervisor) when enabled. (On Windows, swap <code>macos-automator</code> for <a href="https://github.com/CursorTouch/Windows-MCP">Windows-MCP</a>.) The Supervisor runs perfectly without any of them. See the <a href="GETTING_STARTED.md">guide</a> for how to enable one.</p>
     </details>
     <details>
       <summary>I already have an OpenCode config — will this overwrite it?</summary>

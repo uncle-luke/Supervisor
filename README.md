@@ -21,21 +21,20 @@ A shareable setup for the Supervisor agent workflow in [OpenCode](https://openco
 ## What You Get
 
 - **Supervisor agent** — a primary agent that orchestrates work through delegation. It reads the project, plans the work, spawns subagents, reviews their output, fixes issues, and commits — including automated quality verification (ruff, mypy, shellcheck, radon, coverage).
-- **46 agents across 4 tiers (junior, mid, senior, mule)** — 9 roles (worker, architect, planner, reviewer, debugger, security, researcher, editor, quote-auditor) at junior (DeepSeek V4 Pro), mid (Claude Sonnet 5), senior (Claude Opus 5), and mule (various models) tiers, plus alternative model workers and a design agent pair (`designer` / `designer-mule`). All with built-in awareness of 14+ CLI code quality and security tools.
+- **41 agents total — 1 Supervisor + 40 subagents** — 9 roles (worker, architect, planner, reviewer, debugger, security, researcher, editor, quote-auditor) at junior (DeepSeek V4 Pro), mid (Claude Sonnet 5), and senior (Claude Opus 5) tiers, plus 10 mule-tier leaf agents, the multimodal Observer, and 2 optional local Ollama agents. All with built-in awareness of 14+ CLI code quality and security tools.
 - **Behavioral guidelines** (AGENTS.md) — coding conventions that reduce LLM mistakes: simplicity, surgical changes, goal-driven execution, mode switching.
 - **Automated code quality pipeline** — reviewer runs ruff + mypy + trivy on every review; debugger matches tools to symptoms (py-spy, scalene); worker self-verifies before reporting done; supervisor verifies lint/types/coverage before committing.
-- **Grok worker** — an alternative-model worker on xAI's Grok 4.3. Ships in `agents/grok-worker.md` with a mirror copy and setup README in `addons/grok-worker/`. Activate by adding an xAI key; the core system doesn't depend on it.
-- **Full 4-tier system built in** — all 46 agents (including mule tier, alternative model workers, and designer) ship with the repo. The `junior-*` / `*` / `senior-*` naming convention is already configured with exact specs (model, steps, permissions). Mid and senior tiers activate as soon as you add an Anthropic API key.
-- **Observer (built in)** — a multimodal Gemini 3.7 Flash subagent plus a paste-interception plugin. Paste a screenshot into chat and Observer returns structured analysis (text extraction, UI comparison, error logs). The supervisor sees the text; the observer sees the image. Activates automatically once a Google (Gemini) key is configured, for DeepSeek-based (text-only) models.
+- **Full tier system built in** — all 40 subagent files (including the mule tier) ship with the repo. The `junior-*` / `*` / `senior-*` naming convention is already configured with exact specs (model, steps, permissions). Mid and senior tiers activate as soon as you add an Anthropic API key.
+- **Observer (built in)** — a multimodal Claude Sonnet 5 subagent plus a paste-interception plugin. Paste a screenshot into chat and Observer returns structured analysis (text extraction, UI comparison, error logs). The supervisor sees the text; the observer sees the image. The plugin activates only in sessions where the primary model is text-only (DeepSeek-based), so Observer runs only where vision is needed — no extra key required.
 - **Optional addons** — OpenCode Modes (9 behavioral trigger words) and a comprehensive full reference catalog. See [addons/](addons/).
 
 ## Quick Start
 
 ### 1. Get a DeepSeek API Key
 
-Visit https://platform.deepseek.com/api_keys and create an API key. This is the only key you need to get started — all junior-tier agents and most mules run on DeepSeek.
+Visit https://platform.deepseek.com/api_keys and create an API key. This is the only key you need to get started — the Supervisor, the entire junior tier, and 9 of the 10 mules run on DeepSeek.
 
-> **Provider note:** This repo uses 4 providers (DeepSeek, Anthropic, Google, xAI). DeepSeek is the only one required to start — it powers the Supervisor + junior tier. Add Anthropic to unlock mid/senior tiers, Google to activate Observer + Gemini workers, and xAI for Grok workers. See [PROVIDERS.md](PROVIDERS.md) for direct links to get keys.
+> **Provider note:** This repo uses two cloud providers (DeepSeek, Anthropic) plus optional local Ollama. DeepSeek is the only one required to start — it powers the Supervisor + junior tier + the DeepSeek mules. Add Anthropic to unlock mid/senior tiers, Observer, and claude-mule. Ollama is optional for local agents (`local-coder`, `local-reasoner`). See [PROVIDERS.md](PROVIDERS.md) for direct links to get keys.
 
 For a full list of recommended CLI tools, Python packages, and optional services, see [DEPENDENCIES.md](DEPENDENCIES.md).
 
@@ -80,7 +79,7 @@ cp AGENTS.md ~/.config/opencode/AGENTS.md
 
 No keys go in `opencode.json`. Authenticate natively instead.
 
-**Desktop (OpenCode app):** Go to Settings → Providers → DeepSeek and paste your API key. Repeat for Anthropic if you want mid/senior tiers, Google if you want Observer + Gemini workers, or xAI if you want Grok workers.
+**Desktop (OpenCode app):** Go to Settings → Providers → DeepSeek and paste your API key. Repeat for Anthropic if you want mid/senior tiers, Observer, and claude-mule.
 
 **CLI:** Use `opencode auth login`:
 
@@ -114,7 +113,7 @@ The Supervisor handles the rest — planning, spawning subagents, reviewing, fix
 ### Troubleshooting
 
 **"Model not found" or API errors on restart:**
-Make sure you've added your DeepSeek API key through OpenCode Desktop (Settings → Providers) or `opencode auth login`. If you modified `opencode.json` to add a `provider` block for a cloud provider, remove it — you don't need one; built-in providers (DeepSeek, Anthropic, Google, xAI) are handled natively. (Blocks are only required for custom providers like ollama, or to intentionally override `options` such as `baseURL`.)
+Make sure you've added your DeepSeek API key through OpenCode Desktop (Settings → Providers) or `opencode auth login`. If you modified `opencode.json` to add a `provider` block for a cloud provider, remove it — you don't need one; built-in providers (DeepSeek, Anthropic) are handled natively. (Blocks are only required for custom providers like ollama, or to intentionally override `options` such as `baseURL`.)
 
 **"Agent not found" when the Supervisor tries to spawn a subagent:**
 Make sure the agent `.md` files are in `~/.config/opencode/agents/` — not in a subdirectory. Run:
@@ -149,7 +148,7 @@ Supervisor Agent (primary, DeepSeek V4 Pro)
         +---> observer        (visual analysis, multimodal, read-only)
 ```
 
-(Each role also has `junior-*`, `*` (mid), `senior-*`, and `*-mule` tier variants. `gemini-worker` and `grok-worker` ship in `agents/` — activate with Google / xAI keys. `designer` / `designer-mule` handle UI/UX (Grok 4.5 / 4.3). Local Ollama placeholders: `local-coder`, `local-reasoner`.)
+(Each role also has `junior-*`, `*` (mid), `senior-*`, and `*-mule` tier variants. `observer` (Claude Sonnet 5) handles visual analysis when the primary model is text-only. Optional local Ollama agents: `local-coder`, `local-reasoner`.)
 
 ## How It Works
 
@@ -189,18 +188,13 @@ Supervisor/
 │   ├── editor.md                  # Grammar, spelling, readability
 │   ├── quote-auditor.md           # Quotation verification
 │   ├── junior-* / * / senior-* / *-mule  # Same 9 roles at all 4 tiers (DeepSeek, Claude, Opus, mule)
-│   ├── observer.md                # Multimodal Observer subagent (Gemini 3.7 Flash)
-│   ├── gemini-worker.md           # High-powered worker (Gemini 3.7 Flash)
-│   ├── grok-worker.md             # High-powered worker (Grok 4.3)
-│   ├── designer.md                # UI/UX design (Grok 4.5, native image vision)
-│   ├── designer-mule.md           # Bounded design leaf (Grok 4.3)
+│   ├── observer.md                # Multimodal Observer subagent (Claude Sonnet 5)
 │   ├── local-coder.md             # Ollama placeholder (configure before use)
 │   └── local-reasoner.md          # Ollama placeholder (configure before use)
 ├── plugin/
 │   └── observer-bridge.js         # Paste-a-screenshot interception — deploys to config root: ~/.config/opencode/observer-bridge.js (not a plugin/ subdirectory)
 ├── addons/
 │   ├── README.md                  # Addon overview
-│   ├── grok-worker/               # Optional xAI Grok worker (+ setup README)
 │   └── open-code-modes/           # 9 behavioral modes (trigger words)
 │       ├── README.md
 │       ├── AGENTS.md              # Mode switching rules — ⚠️ WARNING: merge with existing root AGENTS.md; do NOT overwrite (-> ~/.config/opencode/)

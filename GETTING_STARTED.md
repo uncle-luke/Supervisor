@@ -114,7 +114,7 @@ OpenCode reads its settings from a hidden folder in your home directory: `~/.con
 First, **download this repo** (if you haven't already):
 
 ```bash
-git clone https://github.com/jacobhgruber-dev/Supervisor.git
+git clone https://github.com/uncle-luke/Supervisor.git
 cd Supervisor
 ```
 
@@ -175,7 +175,7 @@ You'll get a menu of providers. Then:
 
 > 💡 In the OpenCode TUI, the equivalent is the `/connect` command.
 
-That's it. OpenCode saves the key in its own secure store (`~/.local/share/opencode/auth.json`) — **not** in this repo's `opencode.template.json`, so there's no risk of committing it to GitHub. Cloud providers (DeepSeek, Anthropic, Google, xAI) are authenticated this way — do not add them as a `provider` block in `opencode.json`. The template's only `provider` entry is optional Ollama for local models.
+That's it. OpenCode saves the key in its own secure store (`~/.local/share/opencode/auth.json`) — **not** in this repo's `opencode.template.json`, so there's no risk of committing it to GitHub. Cloud providers (DeepSeek, Anthropic) are authenticated this way — do not add them as a `provider` block in `opencode.json`. The template's only `provider` entry is optional Ollama for local models.
 
 > 💡 **Prefer environment variables?** That works too — set `DEEPSEEK_API_KEY` (and later `ANTHROPIC_API_KEY`) in your shell and OpenCode will pick them up. Use whichever you like; you don't need both.
 
@@ -185,12 +185,11 @@ That's it. OpenCode saves the key in its own secure store (`~/.local/share/openc
 
 | Provider | Sign-up / key page | Models powered |
 |----------|-------------------|----------------|
-| **DeepSeek** | [platform.deepseek.com/api_keys](https://platform.deepseek.com/api_keys) | Supervisor + all junior-tier agents + most mules (worker-mule, architect-mule, etc.) |
-| **Anthropic (Claude)** | [console.anthropic.com](https://console.anthropic.com) | Mid + senior tiers + claude-mule |
-| **Google (Gemini)** | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | Observer vision agent + gemini-worker + gemini-mule |
-| **xAI (Grok)** | [console.x.ai](https://console.x.ai) | grok-worker + grok-mule + designer + designer-mule |
+| **DeepSeek** | [platform.deepseek.com/api_keys](https://platform.deepseek.com/api_keys) | Supervisor + all junior-tier agents + 9 of the 10 mules (claude-mule runs on Anthropic) |
+| **Anthropic (Claude)** | [console.anthropic.com](https://console.anthropic.com) | Mid + senior tiers + Observer + claude-mule |
+| **Ollama (local)** | [ollama.com](https://ollama.com) | Optional local agents (`local-coder`, `local-reasoner`) — runs on your machine, no API key |
 
-> 💰 Only the DeepSeek key is required to start. Anthropic unlocks the full mid + senior tiers. Google activates the Observer so you can paste screenshots into chat. xAI is optional — ignore it until you want it.
+> 💰 Only the DeepSeek key is required to start. Anthropic unlocks the full mid + senior tiers, Observer, and claude-mule. Ollama is optional for local agents — ignore it until you want it.
 
 **Checkpoint:** Run `opencode auth list` — you should see `deepseek` listed. ✅
 
@@ -228,7 +227,7 @@ What you'll see: the Supervisor states a plan, spawns one or more specialists, r
 
 ## 🧱 Step 7 — Add Claude to unlock mid + senior tiers
 
-This is part of the core setup, not a bolt-on. The **full 4-tier system ships in the repo** — all 46 agent files in `agents/` are already on your machine. DeepSeek powers the junior tier (and handles ~80% of work on its own), and an **Anthropic (Claude)** key switches on the mid and senior tiers. You *can* run DeepSeek-only as a budget minimum, but the system is designed to run on both keys.
+This is part of the core setup, not a bolt-on. The **full tier system ships in the repo** — all 40 subagent files in `agents/` are already on your machine. DeepSeek powers the junior tier (and handles ~80% of work on its own), and an **Anthropic (Claude)** key switches on the mid and senior tiers (plus Observer and claude-mule). You *can* run DeepSeek-only as a budget minimum, but the system is designed to run on both keys.
 
 **How the three tiers work — it's just naming:**
 
@@ -248,7 +247,7 @@ The Claude-powered agents sit ready but inactive until the key is present — no
    opencode auth login
    ```
    Choose **Anthropic** and paste your `sk-ant-...` key. (Or set `ANTHROPIC_API_KEY` in your environment.)
-3. Restart OpenCode. Now you can say *"use the senior architect for this."* (Screenshot paste / Observer is separate — it needs a **Google** key; see Step 8.)
+3. Restart OpenCode. Now you can say *"use the senior architect for this."* (Observer — the screenshot reader — runs on Claude Sonnet 5, so it lights up with your Anthropic key; see Step 8.)
 
 > 💰 **Heads up on cost.** Claude (especially Opus/"senior") is **much** pricier than DeepSeek. Use junior agents by default; call in the seniors only when it really matters. The Supervisor already follows this policy automatically.
 
@@ -260,15 +259,14 @@ The Claude-powered agents sit ready but inactive until the key is present — no
 
 These are extras you can ignore until you want them:
 
-- **Grok (xAI)** — `grok-worker` already ships in `agents/grok-worker.md` (Step 3 copied it). Add an xAI key through Desktop Settings → Providers (or `opencode auth login`) to activate it. A mirror copy and setup notes live in [`addons/grok-worker/`](addons/grok-worker/). See [PROVIDERS.md](PROVIDERS.md).
-- **Addons** (`addons/` folder) — behavioral "modes," Grok setup notes, and a full reference catalog. See [`addons/README.md`](addons/README.md).
+- **Addons** (`addons/` folder) — behavioral "modes" and a full reference catalog. See [`addons/README.md`](addons/README.md).
 - **CLI quality tools** — the reviewer/debugger agents can use tools like `ruff`, `mypy`, and `trivy` when present. Optional but nice. See [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
-### 👁️ Observer — paste screenshots into chat (built in · Google/Gemini)
+### 👁️ Observer — paste screenshots into chat (built in · Claude Sonnet 5)
 
-Your Supervisor runs on a text-only DeepSeek model, so it can't see images. **Observer** fixes that: it's a vision agent (Gemini 3.7 Flash) that ships with the repo (you already copied it in Step 3). Paste a screenshot of an error, a UI bug, or a design mockup directly into the chat, and Observer reads it — extracting the text, locating the problem, and handing the Supervisor a description it can act on.
+Your Supervisor runs on a text-only DeepSeek model, so it can't see images. **Observer** fixes that: it's a vision agent on **Claude Sonnet 5** that ships with the repo (you already copied it in Step 3). Paste a screenshot of an error, a UI bug, or a design mockup directly into the chat, and Observer reads it — extracting the text, locating the problem, and handing the Supervisor a description it can act on.
 
-Observer activates automatically once your **Google (Gemini)** key is in place — add it through Desktop Settings → Providers or `opencode auth login` (choose Google). No model names or provider blocks to wire up. Pair it with `screenpipe` or `macos-automator` (below) and the Supervisor can capture *and* understand on-screen state.
+Observer runs on Anthropic, so it activates with your **Anthropic** key — no extra key or provider blocks to wire up. The observer-bridge plugin only activates in sessions where the primary model is text-only (DeepSeek-based), so Observer runs only where vision is needed. Pair it with `screenpipe` or `macos-automator` (below) and the Supervisor can capture *and* understand on-screen state.
 
 ### Optional MCP servers (nice-to-haves)
 
@@ -276,7 +274,7 @@ The config ships with one browser/automation tool **already enabled** and ready 
 
 - **`playwright`** — lets agents drive a real browser (clicks, forms, login flows).
 
-It also includes eleven **optional** MCP servers that are **disabled by default**. Most need a key, an app, or an extra install, so you turn them on only if you want them:
+It also includes several optional MCP servers that are **disabled by default**. Most need a key, an app, or an extra install, so you turn them on only if you want them:
 
 | MCP | What it adds | To enable |
 |-----|--------------|-----------|
@@ -287,16 +285,17 @@ It also includes eleven **optional** MCP servers that are **disabled by default*
 | **`macos-automator`** | Lets agents control native **macOS** apps via AppleScript/JXA — open apps, click buttons, read Mail/Safari, toggle settings | macOS only. Needs Node 24+ and Automation/Accessibility permission (System Settings → Privacy & Security). |
 | **`yt-dlp`** | Download audio/video from YouTube and other sites for transcription/analysis | Needs [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) installed (`brew install yt-dlp` or `pip install yt-dlp`). |
 | **`vercel`** | Deploy & manage apps on Vercel | Get a [Vercel token](https://vercel.com/account/tokens), paste it into `YOUR_VERCEL_TOKEN`. Already pre-allowed in the permission block. |
-| **`gemini-api-docs`** | Live Gemini API documentation lookup for coding agents | Needs [`uv`](https://docs.astral.sh/uv/) installed. Works keyless. |
 | **`context7`** | Live, version-accurate library/API docs so coding agents aren't guessing from old memory | Just flip it on — works keyless. (Optional free key at [context7.com](https://context7.com) for higher rate limits.) |
 | **`github`** | Manage GitHub issues, PRs, and repos directly | Needs [Docker](https://www.docker.com) installed and a [GitHub token](https://github.com/settings/tokens) in `YOUR_GITHUB_TOKEN`. |
 | **`macos-use`** | Native macOS GUI control — mouse, keyboard, accessibility automation | macOS only. Needs the `mcp-server-macos-use` binary at `/usr/local/bin`. Already pre-allowed in the permission block. |
+| **`twenty-first`** | 21st.dev UI component search/retrieval | Flip `"enabled": true` and change the `twenty-first_*` permission entry from `"deny"` to `"allow"` — then it's usable by the primary agent |
+| **`open-design`** | Open-design UI tooling | Same opt-in as twenty-first — flip `"enabled": true` and change `open-design_*` from `"deny"` to `"allow"` |
 
 > 🪟 **On Windows?** `macos-automator` is macOS-only. For equivalent native desktop control on Windows, use **[CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP)** — follow that repo's setup, then add it to your `"mcp"` block the same way (disabled until you opt in). `screenpipe` already works on Windows.
 
-> 🧠 **Pairs well with Observer.** `screenpipe` and `macos-automator` capture what's on screen; the built-in **Observer** agent (a Gemini vision agent — see the Observer section above) then *reads* those screenshots and explains them to your text-only Supervisor.
+> 🧠 **Pairs well with Observer.** `screenpipe` and `macos-automator` capture what's on screen; the built-in **Observer** agent (a Claude Sonnet 5 vision agent — see the Observer section above) then *reads* those screenshots and explains them to your text-only Supervisor.
 
-**How to turn one on** (the "permissions" part): in `opencode.json`, find the server under `"mcp"` and change `"enabled": false` to `"enabled": true`. For a few servers (`chrome-devtools`, `macos-use`, `vercel`), the template already has a matching `"allow"` entry in the `"permission"` block — just flip `enabled`. For the others (elevenlabs, railway, screenpipe, macos-automator, yt-dlp, gemini-api-docs, context7, github), you'll also need to add a corresponding `"<name>_*": "allow"` line to the `"permission"` block. For example, to enable railway:
+**How to turn one on** (the "permissions" part): in `opencode.json`, find the server under `"mcp"` and change `"enabled": false` to `"enabled": true`. For a few servers (`chrome-devtools`, `macos-use`, `vercel`), the template already has a matching `"allow"` entry in the `"permission"` block — just flip `enabled`. For the others (elevenlabs, railway, screenpipe, macos-automator, yt-dlp, context7, github), you'll also need to add a corresponding `"<name>_*": "allow"` line to the `"permission"` block. For `twenty-first` and `open-design`, the template already has `"deny"` permission entries — flip those to `"allow"` alongside `"enabled": true` to let the primary agent use them. For example, to enable railway:
 
 ```json
 "mcp": { "railway": { "enabled": true, ... } },
@@ -313,25 +312,25 @@ It also includes eleven **optional** MCP servers that are **disabled by default*
 |---------|------------------|-----|
 | **Supervisor doesn't appear** | `supervisor.md` missing, or missing `mode: primary` | Confirm `ls ~/.config/opencode/agent/supervisor.md` and that its frontmatter says `mode: primary`. Re-run the Step 3 copy commands if the file is missing. |
 | **A phantom non-agent shows up (e.g. "tier-system-reference")** | A non-agent `.md` landed in an agent folder | Only real agent files belong in `~/.config/opencode/agent/` or `agents/`. Remove any docs that got copied there by mistake. |
-| **"Agent not found"** when it tries to delegate | Subagents missing | Run `ls ~/.config/opencode/agents/*.md` — you should see ~46 files. If empty, re-run the copy command in Step 3. |
+| **"Agent not found"** when it tries to delegate | Subagents missing | Run `ls ~/.config/opencode/agents/*.md` — you should see ~40 files. If empty, re-run the copy command in Step 3. |
 | **Subagent can't spawn a mule / "Task tool not available"** | `subagent_depth` too low | The template sets `"subagent_depth": 3`. If you skipped the template or wrote your own config, make sure this field is set to `3` — the default of `1` blocks nested agent spawns (supervisor → subagent → mule). |
 | **"Insufficient balance"** | $0 credit on your key | Add a few dollars at [platform.deepseek.com](https://platform.deepseek.com). |
 | **"Model not found" / API errors** | Stale model list | Run `opencode models --refresh`. OpenCode auto-installs its SDK packages itself (DeepSeek is wired via `@ai-sdk/openai-compatible`) — no manual `npm install` needed. |
 | **"Invalid API key" / "not authenticated"** | Key not connected, or a typo | Re-run `opencode auth login` and re-enter the key (no extra spaces). Confirm with `opencode auth list` that the provider shows up. |
 | **MCP error on startup** (e.g. elevenlabs/railway/screenpipe) | An optional MCP got enabled without its key/install | Harmless to the Supervisor. Either set that server back to `"enabled": false` in `opencode.json`, or finish its setup (see Step 8). |
-| **DeepSeek/Claude stopped working after adding config** | `options.apiKey` or `options.baseURL` overrides in a cloud `provider` block | Auth is loaded independently — a `provider` block never removes your stored key. Check any block for DeepSeek, Anthropic, Google, or xAI in your `opencode.json` and remove `options.apiKey`/`options.baseURL` overrides (or the whole cloud block — you don't need it). The template's Ollama-only block is fine to keep. |
+| **DeepSeek/Claude stopped working after adding config** | `options.apiKey` or `options.baseURL` overrides in a cloud `provider` block | Auth is loaded independently — a `provider` block never removes your stored key. Check any block for DeepSeek or Anthropic in your `opencode.json` and remove `options.apiKey`/`options.baseURL` overrides (or the whole cloud block — you don't need it). The template's Ollama-only block is fine to keep. |
 | **Too many agents in the agent selector** | Non-agent `.md` files or stray files being picked up | Only agent files should be in `agents/`. Remove any docs, notes, or reference files from that folder. |
 | **Max variant toggle disappeared** | The model or its variants are hidden by `blacklist`/`whitelist` | Partial `provider.models` entries merge with the built-in definition, so check for `blacklist`/`whitelist` entries hiding the model and remove them. Keep the template's Ollama block if you use local models — `models.dev` handles cloud variants. |
-| **Subagents appear in @ autocomplete** | Agent file missing `hidden: true` in frontmatter | Add `hidden: true` to subagent markdown files. All shipped subagents already have this set — if you created custom ones, add it manually. |
+| **Subagents appear in @ autocomplete** | Only mule-tier agents should be hidden | All 10 shipped mules set `hidden: true` so they never appear in the GUI agent selector. Non-mule subagents are intentionally visible — leave them alone. If you create custom agents you want hidden, add `hidden: true` manually. |
 
 ---
 
 ## 🗺️ Where to go next
 
 - **[README.md](README.md)** — the full architecture and design philosophy.
-- **[tier-system-reference.md](tier-system-reference.md)** — exact specs for all 46 agents in `agents/` (plus Supervisor).
+- **[tier-system-reference.md](tier-system-reference.md)** — exact specs for all 40 subagents in `agents/` (plus Supervisor).
 - **[DEPENDENCIES.md](DEPENDENCIES.md)** — every optional tool, organized by tier.
-- **[addons/README.md](addons/README.md)** — optional modes and Grok setup notes (Observer is built-in — see Step 8).
+- **[addons/README.md](addons/README.md)** — optional modes (Observer is built in — see Step 8).
 
 <div align="center">
 

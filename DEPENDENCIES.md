@@ -11,7 +11,7 @@ The bare minimum. Install these and you have a working supervisor.
 | What | Why | How |
 |------|-----|-----|
 | **OpenCode** | The app itself | `npm install -g opencode` |
-| **DeepSeek API key** | Powers the supervisor and all 9 subagents | [platform.deepseek.com/api_keys](https://platform.deepseek.com/api_keys) |
+| **DeepSeek API key** | Powers the supervisor, all 9 junior subagents, and the 9 DeepSeek mules | [platform.deepseek.com/api_keys](https://platform.deepseek.com/api_keys) |
 | **Node.js** | Provider packages, MCP servers via npx | `brew install node` |
 
 ---
@@ -101,40 +101,45 @@ The `large-v3` model downloads automatically on first use (~3 GB).
 
 ## Tier 5: MCP Servers
 
-The config ships with **two browser/automation MCP servers enabled by default** — no keys needed, OpenCode runs them via `npx` on first use:
+The config ships with **one browser/automation MCP server enabled by default** — no keys needed, OpenCode runs it via `npx` on first use:
 
 | MCP | What it adds |
 |-----|--------------|
 | `playwright` | Drive a real browser — clicks, forms, login flows |
-| `chrome-devtools` | Inspect pages, console, and network for web debugging |
 
-It also includes **seven optional MCP servers, disabled by default.** Each needs a key or an extra install, so you opt in only when you want it. To turn one on: set its `"enabled": true` in the `"mcp"` block **and** change its line in the `"permission"` block from `"deny"` to `"allow"`.
+It also includes **twelve optional MCP servers, disabled by default.** Each needs a key or an extra install, so you opt in only when you want it. To turn one on: set its `"enabled": true` in the `"mcp"` block **and** change its line in the `"permission"` block from `"deny"` to `"allow"`.
 
 | MCP | What it adds | Setup |
 |-----|--------------|-------|
-| `firecrawl` | Web scraping + search for JS-heavy pages | Free key from [firecrawl.dev](https://firecrawl.dev) → `YOUR_FIRECRAWL_KEY` |
+| `chrome-devtools` | Inspect pages, console, network, performance traces | Just flip `"enabled": true` — already pre-allowed in the permission block |
 | `elevenlabs` | Text-to-speech / voice generation | Key from [elevenlabs.io](https://elevenlabs.io) → `YOUR_ELEVENLABS_KEY`; needs [`uv`](https://docs.astral.sh/uv/) installed |
 | `railway` | Deploy & manage apps on Railway | Install the [Railway CLI](https://docs.railway.com/guides/cli), then `railway login` |
 | `screenpipe` | Search 24/7 screen + audio history | Install & run the [screenpipe](https://screenpi.pe) app (records locally). Cross-platform. |
 | `macos-automator` | Control native **macOS** apps via AppleScript/JXA | macOS only. Node 24+, plus Automation + Accessibility permission. |
+| `yt-dlp` | Download audio/video for transcription/analysis | `brew install yt-dlp` or `pip install yt-dlp` |
+| `vercel` | Deploy & manage apps on Vercel | Vercel token → `YOUR_VERCEL_TOKEN`. Already pre-allowed in the permission block. |
 | `context7` | Live, version-accurate library/API docs | Works keyless; optional free key from [context7.com](https://context7.com) for higher limits. |
 | `github` | Manage GitHub issues, PRs, repos | [Docker](https://www.docker.com) + a [GitHub token](https://github.com/settings/tokens) → `YOUR_GITHUB_TOKEN`. |
+| `macos-use` | Native macOS GUI control | macOS only; binary at `/usr/local/bin` — already pre-allowed in the permission block |
+| `twenty-first` | 21st.dev component search/retrieval for UI work | Flip `"enabled": true` and change `twenty-first_*` from `"deny"` to `"allow"` — then it's usable by the primary agent |
+| `a11y-color-contrast` | WCAG color-contrast checks | Flip `"enabled": true` — already pre-allowed in the permission block |
+
+> The template also reserves `open-design_*` permission keys (denied by default, allowed on the supervisor when flipped to `"allow"`) but ships no `open-design` MCP server definition — add your own server entry if you use open-design.
 
 **Windows desktop control:** `macos-automator` is macOS-only. On Windows, use [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) (follow its repo setup) and add it to `"mcp"` the same opt-in way. `screenpipe` runs on Windows already.
 
-Example — enabling Firecrawl:
+Example — enabling Railway:
 
 ```json
 "mcp": {
-  "firecrawl": {
+  "railway": {
     "type": "local",
-    "command": ["npx", "-y", "firecrawl-mcp"],
-    "enabled": true,
-    "environment": { "FIRECRAWL_API_KEY": "YOUR_FIRECRAWL_KEY" }
+    "command": ["railway", "mcp"],
+    "enabled": true
   }
 },
 "permission": {
-  "firecrawl_*": "allow"
+  "railway_*": "allow"
 }
 ```
 

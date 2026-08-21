@@ -1,15 +1,14 @@
 # Addons — Optional Extras
 
-The Supervisor repo ships with everything you need out of the box: one API key, one model, nine specialized subagent roles (46 agent files across 4 tiers, including designer / designer-mule). Addons layer on additional capabilities for a more complete setup.
+The Supervisor repo ships with everything you need out of the box: one API key, one model, nine specialized subagent roles (40 subagent files: 27 escalation agents + 10 mule-tier leaf agents + Observer + 2 optional local Ollama agents). Addons layer on additional capabilities for a more complete setup.
 
 ## Available Addons
 
 | Addon | What It Adds | Setup Time |
 |-------|-------------|------------|
 | [OpenCode Modes](open-code-modes/) | 9 behavioral modes for the main agent — trigger words that change how it thinks (architect, debug, review, etc.) | 1 minute — copy one file |
-| [Grok Worker](grok-worker/) | An alternative-model subagent running on xAI's Grok 4.3, for when you want Grok's strengths on a task | 2 minutes — add an xAI key + copy one file |
 
-> **Observer is no longer an addon — it's built into the base setup.** The multimodal screenshot-reading subagent (`agents/observer.md`) and its paste-interception plugin (`plugin/observer-bridge.js`) ship with the core repo and activate once a Google (Gemini) key is configured. See [GETTING_STARTED.md](../GETTING_STARTED.md).
+> **Observer is not an addon — it's built into the base setup.** The multimodal screenshot-reading subagent (`agents/observer.md`, Claude Sonnet 5) and its paste-interception plugin (`plugin/observer-bridge.js`) ship with the core repo. The plugin only activates in text-only (DeepSeek-based) sessions — where the primary model can't see images — so Observer runs only where vision is needed. See [GETTING_STARTED.md](../GETTING_STARTED.md).
 
 ## See Also
 
