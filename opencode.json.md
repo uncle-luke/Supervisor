@@ -63,7 +63,7 @@ The shipped `opencode.template.json` contains only an Ollama provider for local 
 
 | Field | Value | What it does |
 |-------|-------|--------------|
-| `model` | `deepseek/deepseek-v4-pro` | Primary model for the supervisor and subagents |
+| `model` | `deepseek/deepseek-flash` | Primary model for the supervisor and subagents |
 | `default_agent` | `supervisor` | Makes Supervisor the default agent on startup |
 | `subagent_depth` | `3` | How many levels deep subagents can spawn subagents. 1 = only supervisor can spawn. 3 = supervisor → subagent → mule chains work. |
 | `mcp` | *(see below)* | MCP server definitions (tools available to agents) |
@@ -92,7 +92,7 @@ Each needs a key or extra install. To enable one, set `"enabled": true` in the `
 | `yt-dlp` | Download audio/video for transcription | `brew install yt-dlp` or `pip install yt-dlp` |
 | `vercel` | Deploy & manage apps on Vercel | Vercel token — already pre-allowed in the `permission` block |
 | `context7` | Live, version-accurate library/API docs | Works keyless; optional key from https://context7.com |
-| `github` | Manage GitHub issues, PRs, repos | Docker + GitHub token in `GITHUB_PERSONAL_ACCESS_TOKEN` |
+| `github` | Manage GitHub issues, PRs, repos | Remote server — no Docker; GitHub token in `GITHUB_PERSONAL_ACCESS_TOKEN` |
 | `twenty-first` | 21st.dev component search/retrieval for UI work | Disabled by default; usable by the primary agent when enabled — flip `"enabled": true` and change `twenty-first_*` from `"deny"` to `"allow"` |
 | `a11y-color-contrast` | WCAG color-contrast checks | Flip `"enabled": true`; pre-allowed in the `permission` block |
 
