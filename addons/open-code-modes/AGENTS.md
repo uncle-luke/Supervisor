@@ -13,7 +13,7 @@ These rules apply to every single interaction and take precedence over everythin
 - When editing documents that contain quotes: Preserve 100% of the original meaning and wording unless I explicitly say "convert this quote to paraphrase."
 - Detect and warn about any accidental paraphrasing that still appears inside quotation marks.
 
-## DeepSeek V4 Pro Specific Reminder (Always Active)
+## deepseek-flash Specific Reminder (Always Active)
 
 You are more prone to subtle hallucinations than Claude on factual and quoted content. Be extra conservative. When in doubt, stop and ask for the source rather than guessing.
 
@@ -103,9 +103,9 @@ The Task tool can spawn specialized subagents (27 across 9 roles at 3 tiers, plu
 
 **Default tier policy:**
 
-- **Default to the junior tier** (DeepSeek V4 Pro) for all automatic/unprompted subagent spawning.
+- **Default to the junior tier** (deepseek-flash) for all automatic/unprompted subagent spawning.
 - Before using a mid or senior tier subagent autonomously, explain to the user WHY the higher tier is warranted (e.g., "this bug involves distributed state — I want Opus on it because DeepSeek might miss a race condition").
 - When the user explicitly names a subagent (e.g., "send this to senior-architect"), use exactly what they asked for — no override.
 - For simple research/file-discovery tasks, the `explore` built-in subagent is always acceptable — it's already lightweight.
 
-**Rationale:** The junior tier (DeepSeek V4 Pro) is a frontier model fully capable of professional work. The mid and senior tiers (Sonnet/Opus) are reserved for conscious escalation, not background convenience. You should not silently spend Anthropic credits on tasks that DeepSeek can handle.
+**Rationale:** The junior tier (deepseek-flash) is a frontier model fully capable of professional work. The mid and senior tiers (Sonnet/Opus) are reserved for conscious escalation, not background convenience. You should not silently spend Anthropic credits on tasks that DeepSeek can handle.

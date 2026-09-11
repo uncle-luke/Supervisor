@@ -1,7 +1,7 @@
 <!-- Not an agent file — do not copy to ~/.config/opencode/agents/ -->
 # Subagents — Quick Reference
 
-40 subagent files: 9 roles at 3 escalation tiers (junior: DeepSeek V4 Pro  •  mid: Claude Sonnet 5  •  senior: Claude Opus 5), plus 10 mule-tier leaf agents, the multimodal observer, and 2 optional local Ollama agents (see tier-system-reference.md)
+40 subagent files: 9 roles at 3 escalation tiers (junior: deepseek-flash  •  mid: Claude Sonnet 5  •  senior: Claude Opus 5), plus 10 mule-tier leaf agents, the multimodal observer, and 2 optional local Ollama agents (see tier-system-reference.md)
 
 For full tier specifications, see [tier-system-reference.md](tier-system-reference.md).
 For the full system reference including modes, local agents, and commands, see [reference.md](reference.md).
@@ -20,7 +20,7 @@ Key principle: **Delegate everything.** The Supervisor reads docs for orientatio
 
 ### How tiers work
 
-This repo ships with all 4 tiers of agents already configured — 40 subagent files: 27 escalation agents (9 roles × junior/mid/senior), plus 10 mule-tier leaf agents, the multimodal observer, and 2 optional local Ollama agents. The junior tier (`junior-*`) runs on DeepSeek V4 Pro and is the default workhorse. The mid tier (bare names like `worker`, `architect`) and senior tier (`senior-*`) run on Claude Sonnet and Opus respectively. These files are already present in the repo — they activate as soon as you connect an Anthropic key with `opencode auth login`. See `tier-system-reference.md` for the complete spec table with exact models, step counts, and permissions per role per tier.
+This repo ships with all 4 tiers of agents already configured — 40 subagent files: 27 escalation agents (9 roles × junior/mid/senior), plus 10 mule-tier leaf agents, the multimodal observer, and 2 optional local Ollama agents. The junior tier (`junior-*`) runs on deepseek-flash and is the default workhorse. The mid tier (bare names like `worker`, `architect`) and senior tier (`senior-*`) run on Claude Sonnet and Opus respectively. These files are already present in the repo — they activate as soon as you connect an Anthropic key with `opencode auth login`. See `tier-system-reference.md` for the complete spec table with exact models, step counts, and permissions per role per tier.
 
 ---
 
@@ -157,15 +157,15 @@ Mules are subagent infrastructure — architects, workers, debuggers, and review
 
 | Mule | Model | Best for |
 |---|---|---|
-| `worker-mule` | DeepSeek V4 Pro | Implementation, file edits, bash commands |
-| `architect-mule` | DeepSeek V4 Pro | Design sub-problems, refactor scoping |
-| `researcher-mule` | DeepSeek V4 Pro | Web research, documentation lookup |
-| `debugger-mule` | DeepSeek V4 Pro | Hypothesis testing, diagnostics |
-| `reviewer-mule` | DeepSeek V4 Pro | Diff-level code review |
-| `security-mule` | DeepSeek V4 Pro | Vulnerability scanning |
-| `planner-mule` | DeepSeek V4 Pro | Task breakdown, sequencing |
-| `editor-mule` | DeepSeek V4 Pro | Documentation polish |
-| `quote-auditor-mule` | DeepSeek V4 Pro | Source verification |
+| `worker-mule` | deepseek-flash | Implementation, file edits, bash commands |
+| `architect-mule` | deepseek-flash | Design sub-problems, refactor scoping |
+| `researcher-mule` | deepseek-flash | Web research, documentation lookup |
+| `debugger-mule` | deepseek-flash | Hypothesis testing, diagnostics |
+| `reviewer-mule` | deepseek-flash | Diff-level code review |
+| `security-mule` | deepseek-flash | Vulnerability scanning |
+| `planner-mule` | deepseek-flash | Task breakdown, sequencing |
+| `editor-mule` | deepseek-flash | Documentation polish |
+| `quote-auditor-mule` | deepseek-flash | Source verification |
 | `claude-mule` | Claude Sonnet 5 | Nuanced reasoning, careful analysis, code review |
 
 See [tier-system-reference.md](tier-system-reference.md) for full mule tier specifications.

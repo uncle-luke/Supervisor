@@ -111,7 +111,7 @@ When configuring providers manually or writing agent frontmatter:
 
 | Provider | Model ID | Agent Files |
 |----------|----------|-------------|
-| DeepSeek | `deepseek/deepseek-v4-pro` | `supervisor.md`, all `junior-*.md`, the 9 DeepSeek `*-mule.md` files |
+| DeepSeek | `deepseek/deepseek-flash` | `supervisor.md`, all `junior-*.md`, the 9 DeepSeek `*-mule.md` files |
 | Anthropic (Sonnet) | `anthropic/claude-sonnet-5` | `worker.md`, `architect.md`, etc.; `observer.md`; `claude-mule.md` |
 | Anthropic (Opus) | `anthropic/claude-opus-5` | all `senior-*.md` |
 | Ollama (local) | `ollama/qwen2.5-coder:14b`, `ollama/gemma3:12b` | `local-coder.md`, `local-reasoner.md` |
